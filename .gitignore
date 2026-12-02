@@ -1,0 +1,33 @@
+# Byte-compiled / caches / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Raw external benchmarks & pretrained checkpoints
+data/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Run outputs & logs
+outputs/
+*.log
+*.status
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

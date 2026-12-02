@@ -1,0 +1,67 @@
+# MN-PGBN on tau2-bench (Sierra Research, Retail + Airline + Telecom Enterprise Policies)
+experiment:
+  name: qwen35_9b_tau2
+  output_dir: outputs/qwen35_9b_tau2
+  seeds: [42]
+
+benchmark:
+  dataset: tau2
+  data_root: data/raw/tau2-bench/data/tau2/domains
+  domains: [retail, airline, telecom]
+  target_withdraw_source: POL_00
+  d0_prior_examples: 56
+
+model:
+  backend: hf_lora
+  model_name_or_path: Qwen/Qwen3.5-9B
+  dtype: bfloat16
+  device: cuda
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  max_seq_len: 1536
+  gradient_checkpointing: false
+  teacher_strategy: atomic_clause
+  teacher_clause_threshold: 0.55
+  use_llm_paraphrase: false
+
+pgbn:
+  phase0:
+    epochs: 5
+    batch_size: 4
+    lr: 0.00018
+    include_premise_supervision: false
+  phase2:
+    tau_sup: 0.70
+    tau_low: 0.28
+    num_permutations: 2
+    top_k_initial: 6
+    top_k_expanded: 12
+    fast_accept_conf: 0.85
+    use_equiv_class_dedup: true
+    equiv_consensus_k: 3
+    include_premise_probes: false
+  phase3:
+    tau_sup: 0.70
+    decorr_views: 1
+  phase4:
+    lr: 0.00010
+    lambda_adj: 1.5
+    lambda_bg: 1.8
+    batch_size: 4
+    max_steps: 28
+    anchor_pool_size: 32
+    val_anchor_sample_size: 16
+    max_val_pairs: 20
+    eval_every: 14
+    early_stop_narrow_acc: 0.90
+    early_stop_pos_acc: 0.90
+    early_stop_anchor_kl: 0.05
+    drift_restore_kl_threshold: 0.04
+    residual_focus_threshold: 0.15
+  phase5:
+    min_smoke_narrow_acc: 0.75
+    min_smoke_pos_acc: 0.80
+    max_smoke_anchor_kl: 0.25
+    max_cumulative_coverage: 0.30
+    max_cumulative_anchor_kl: 0.35

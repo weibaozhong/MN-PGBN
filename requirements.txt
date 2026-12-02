@@ -1,0 +1,11 @@
+# Core runtime (CPU quickstart & verification)
+torch>=2.3.0
+pyyaml>=6.0
+pytest>=8.0
+
+# GPU LLM + LoRA runtime (Qwen3.5-9B / Qwen2.5-7B / GLM-4-9B / DeepSeek-R1-8B)
+transformers>=4.46.0
+peft>=0.13.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0
