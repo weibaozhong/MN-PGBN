@@ -1,11 +1,10 @@
-"""Unified benchmark loader supporting built-in synthetic rules and 4 open-source benchmarks."""
+"""Unified benchmark loader supporting the 3 paper benchmarks (Mem2ActBench, SOP-Bench, tau2-bench) and CPU test fixtures."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from mn_pgbn.datasets.dusk_adapter import DUSKAdapterConfig, load_dusk_benchmark
 from mn_pgbn.datasets.mem2act_adapter import Mem2ActAdapterConfig, load_mem2act_benchmark
 from mn_pgbn.datasets.sopbench_adapter import SOPBenchAdapterConfig, load_sopbench_benchmark
 from mn_pgbn.datasets.synthetic import BenchmarkBundle, MultiSourceBenchmarkGenerator
@@ -18,23 +17,11 @@ def load_benchmark_bundle(
     project_root: str | Path = ".",
     force_num_sources: int | None = None,
 ) -> BenchmarkBundle:
-    """Build BenchmarkBundle from YAML config `benchmark.dataset` (synthetic | mem2act | dusk | tau2 | sopbench)."""
+    """Build BenchmarkBundle from YAML config `benchmark.dataset` (mem2act | tau2 | sopbench | synthetic)."""
     bm_cfg = raw_cfg.get("benchmark", {})
     exp_cfg = raw_cfg.get("experiment", {})
     seed = int(exp_cfg.get("seeds", [42])[0])
     dataset_name = str(bm_cfg.get("dataset", "synthetic")).strip().lower()
-
-    if dataset_name == "dusk":
-        cfg = DUSKAdapterConfig(
-            data_root=str(bm_cfg.get("data_root", "data/raw/DUSK/data/Prof")),
-            target_withdraw_source=str(bm_cfg.get("target_withdraw_source", "Chronological")),
-            max_general_qa=int(bm_cfg.get("max_general_qa", 44)),
-            max_retain_qa=int(bm_cfg.get("max_retain_qa", 56)),
-            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 48)),
-            train_views_per_qa=int(bm_cfg.get("train_views_per_qa", 2)),
-            seed=seed,
-        )
-        return load_dusk_benchmark(cfg, project_root=project_root)
 
     if dataset_name == "mem2act":
         cfg = Mem2ActAdapterConfig(

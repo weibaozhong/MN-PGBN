@@ -8,12 +8,11 @@ Implements the four provenance-semiring support structures:
   4. PARTIAL_FALLBACK: B supports default fallback a_B on general scope; A overrides a
      specific sub-scope to a_A -> reverts to a_B on that sub-scope while sibling sub-scopes stay intact.
 
-Design principles inherited from reviewed 2026 benchmarks:
-  - RULE-EDIT (EMNLP 2026 Findings): strict entity/template holdout, non-trivial counterfactuals.
-  - Mem2ActBench (ACL 2026): zero parameter/action leakage in task prompts.
-  - CATT / DUSK (ACL 2026 Findings): explicit source IDs for both 2-source RQ1 diagnosis
-    and M-source (M=16..20) scalable withdrawal economics.
-  - Phase 0 Epistemic Abstention Prior (D0): ensures both Gold Retrain and PGBN share the same
+Design principles for unit-test & CPU verification fixtures:
+  - Strict entity/template holdout and non-trivial counterfactual splits.
+  - Zero parameter/action leakage in task prompts.
+  - Explicit multi-source provenance IDs for scalable withdrawal verification.
+  - Phase 0 Epistemic Abstention Prior (D0): ensures both Gold Retrain and MN-PGBN share the same
     missing-evidence -> ask_clarify contract.
 """
 

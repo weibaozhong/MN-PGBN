@@ -13,8 +13,8 @@ venv/
 env/
 
 # Raw external benchmarks & pretrained checkpoints
-data/
-models/
+/data/
+/models/
 *.safetensors
 *.bin
 *.pt
