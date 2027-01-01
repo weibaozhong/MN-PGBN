@@ -51,6 +51,7 @@ MN-PGBN/
 │   ├── run_mn_pgbn.py             # End-to-end CLI runner (Consolidate -> Withdraw -> Online Eval)
 │   ├── demo_sequential_withdrawal.py # Programmatic Python API walkthrough (Mode-E, Mode-P, Drift Ledger)
 │   └── download_benchmarks.sh     # One-click downloader for the 3 paper benchmarks
+├── experiment_log/                # Multi-run comparative evaluation logs across 5 LLM backbones
 └── tests/                         # Unit & end-to-end PyTorch tests
 ```
 

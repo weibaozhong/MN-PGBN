@@ -1,0 +1,2505 @@
+{
+  "experiment_type": "fair_supervision_decoupling_comparative_evaluation",
+  "paper_reference": "Table 3 and Table D.1",
+  "backbone": "Qwen/Qwen3.5-9B",
+  "governance_mode": "mode_e",
+  "protocol": {
+    "seeds": [
+      42,
+      101,
+      202
+    ],
+    "supervision": "identical_unsharpened_counterfactual_targets",
+    "adapter_initialization": "shared_per_run_initial_adapter_independent_across_runs",
+    "csd_step_budgets": {
+      "mem2act": 96,
+      "sopbench": 60,
+      "tau2": 40
+    },
+    "mn_pgbn_default_schedule": {
+      "max_steps": [
+        64,
+        42,
+        28
+      ],
+      "anchor_pool_size": 32,
+      "sibling_kl_factor": 0.85
+    },
+    "mn_pgbn_fixed_budget_schedule": {
+      "max_steps": [
+        64,
+        28,
+        36
+      ],
+      "anchor_pool_size": 64,
+      "sibling_kl_factor": 1.0,
+      "kappa": 1.0
+    }
+  },
+  "macro_3benchmark_summary": {
+    "pre_withdrawal": {
+      "method": "Pre-Withdrawal",
+      "contract_acc_pct": {
+        "mean": 73.4343,
+        "sd": 0.2959
+      },
+      "fallback_acc_pct": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "over_deletion_pct": {
+        "mean": 3.9241,
+        "sd": 0.4182
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.066,
+        "sd": 0.00286
+      },
+      "tvd_cr_canonical_run": 0.268408
+    },
+    "std_gold_retrain": {
+      "method": "Std. Gold Retrain",
+      "contract_acc_pct": {
+        "mean": 86.8303,
+        "sd": 0.8748
+      },
+      "fallback_acc_pct": {
+        "mean": 91.299,
+        "sd": 5.6603
+      },
+      "over_deletion_pct": {
+        "mean": 6.2676,
+        "sd": 0.2961
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.01748,
+        "sd": 0.0
+      },
+      "flops_ratio_vs_contracted_retrain": 0.9025
+    },
+    "contracted_gold_retrain": {
+      "method": "Contracted Gold Retrain",
+      "contract_acc_pct": {
+        "mean": 90.2027,
+        "sd": 0.4993
+      },
+      "fallback_acc_pct": {
+        "mean": 86.432,
+        "sd": 0.8019
+      },
+      "over_deletion_pct": {
+        "mean": 8.6598,
+        "sd": 0.5204
+      },
+      "tvd_cr_canonical_run": 0.033119,
+      "flops_ratio_vs_contracted_retrain": 1.0
+    },
+    "csd_coarse": {
+      "method": "CSD (Coarse)",
+      "contract_acc_pct": {
+        "mean": 74.4885,
+        "sd": 0.563
+      },
+      "fallback_acc_pct": {
+        "mean": 27.451,
+        "sd": 6.7924
+      },
+      "over_deletion_pct": {
+        "mean": 21.7304,
+        "sd": 0.2841
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.092217,
+        "sd": 0.006199
+      },
+      "tvd_cr_canonical_run": 0.267285,
+      "flops_ratio_vs_contracted_retrain": 0.1686
+    },
+    "cf_filtered_csd": {
+      "method": "CF-Filtered CSD",
+      "contract_acc_pct": {
+        "mean": 82.5016,
+        "sd": 2.3151
+      },
+      "fallback_acc_pct": {
+        "mean": 25.2309,
+        "sd": 9.152
+      },
+      "over_deletion_pct": {
+        "mean": 9.8761,
+        "sd": 3.1461
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.078794,
+        "sd": 0.027703
+      },
+      "flops_ratio_vs_contracted_retrain": 0.1895
+    },
+    "cf_relabeled_csd": {
+      "method": "CF-Relabeled CSD",
+      "contract_acc_pct": {
+        "mean": 86.0655,
+        "sd": 6.3007
+      },
+      "fallback_acc_pct": {
+        "mean": 85.6695,
+        "sd": 3.3086
+      },
+      "over_deletion_pct": {
+        "mean": 13.6134,
+        "sd": 8.6054
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.130753,
+        "sd": 0.09517
+      },
+      "tvd_cr_canonical_run": 0.100449,
+      "flops_ratio_vs_contracted_retrain": 0.1895
+    },
+    "cf_paired_kl_gated": {
+      "method": "CF + Paired KL (gated, 2/9)",
+      "contract_acc_pct": {
+        "mean": 88.3056,
+        "sd": 2.9406
+      },
+      "fallback_acc_pct": {
+        "mean": 79.1613,
+        "sd": 4.9632
+      },
+      "over_deletion_pct": {
+        "mean": 9.3005,
+        "sd": 3.5392
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.113119,
+        "sd": 0.027358
+      },
+      "flops_ratio_vs_contracted_retrain": 0.2237
+    },
+    "cf_paired_kl_fixed": {
+      "method": "CF + Paired KL (fixed-budget)",
+      "contract_acc_pct": {
+        "mean": 87.9268,
+        "sd": 4.1792
+      },
+      "fallback_acc_pct": {
+        "mean": 83.7365,
+        "sd": 0.5801
+      },
+      "over_deletion_pct": {
+        "mean": 10.4971,
+        "sd": 6.1335
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.1181,
+        "sd": 0.047543
+      },
+      "flops_ratio_vs_contracted_retrain": 0.2081
+    },
+    "mn_pgbn_default_gated": {
+      "method": "MN-PGBN (default, gated 1/9)",
+      "contract_acc_pct": {
+        "mean": 88.8879,
+        "sd": 2.8694
+      },
+      "fallback_acc_pct": {
+        "mean": 80.0867,
+        "sd": 8.9854
+      },
+      "over_deletion_pct": {
+        "mean": 8.2024,
+        "sd": 1.5186
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.088563,
+        "sd": 0.001438
+      },
+      "flops_ratio_vs_contracted_retrain": 0.2174
+    },
+    "mn_pgbn_fixed_budget": {
+      "method": "MN-PGBN (fixed-budget)",
+      "contract_acc_pct": {
+        "mean": 89.7281,
+        "sd": 1.502
+      },
+      "fallback_acc_pct": {
+        "mean": 82.2181,
+        "sd": 0.2952
+      },
+      "over_deletion_pct": {
+        "mean": 7.9473,
+        "sd": 2.3728
+      },
+      "unaffected_ret_tvd": {
+        "mean": 0.08599,
+        "sd": 0.010971
+      },
+      "tvd_cr_canonical_run": 0.09575,
+      "flops_ratio_vs_contracted_retrain": 0.2155
+    }
+  },
+  "datasets": {
+    "mem2act": {
+      "dataset_contract": {
+        "benchmark_name": "Mem2ActBench",
+        "n_sources": 16,
+        "withdrawn_source_id": "MEM_00",
+        "n_train_records": 953,
+        "n_d0_prior_records": 74,
+        "n_candidates_CA": 196,
+        "n_eval_queries": 428,
+        "eval_denominators": {
+          "or_lost": 50,
+          "fb_fallback": 23,
+          "od_retained": 355
+        },
+        "train_eval_exact_overlap": 0
+      },
+      "summary_3seed": {
+        "pre_withdrawal": {
+          "method": "Pre-Withdrawal",
+          "contract_acc_pct": {
+            "mean": 82.866,
+            "sd": 0.1349
+          },
+          "fallback_acc_pct": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 0.0939,
+            "sd": 0.1626
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.004797,
+            "sd": 0.00181
+          },
+          "tvd_cr_canonical_run": 0.167008
+        },
+        "std_gold_retrain": {
+          "method": "Std. Gold Retrain",
+          "contract_acc_pct": {
+            "mean": 94.3925,
+            "sd": 0.0
+          },
+          "fallback_acc_pct": {
+            "mean": 100.0,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 0.2817,
+            "sd": 0.0
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "contracted_gold_retrain": {
+          "method": "Contracted Gold Retrain",
+          "contract_acc_pct": {
+            "mean": 99.1433,
+            "sd": 0.1349
+          },
+          "fallback_acc_pct": {
+            "mean": 95.6522,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "tvd_cr_canonical_run": 0.00175
+        },
+        "csd_coarse": {
+          "method": "CSD (Coarse)",
+          "contract_acc_pct": {
+            "mean": 81.2305,
+            "sd": 1.2868
+          },
+          "fallback_acc_pct": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 7.5117,
+            "sd": 2.9856
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.069215,
+            "sd": 0.033096
+          },
+          "tvd_cr_canonical_run": 0.264384
+        },
+        "cf_filtered_csd": {
+          "method": "CF-Filtered CSD",
+          "contract_acc_pct": {
+            "mean": 85.8256,
+            "sd": 1.0536
+          },
+          "fallback_acc_pct": {
+            "mean": 2.8986,
+            "sd": 5.0205
+          },
+          "over_deletion_pct": {
+            "mean": 1.1268,
+            "sd": 1.2278
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.032737,
+            "sd": 0.028856
+          }
+        },
+        "cf_relabeled_csd": {
+          "method": "CF-Relabeled CSD",
+          "contract_acc_pct": {
+            "mean": 91.2773,
+            "sd": 10.6797
+          },
+          "fallback_acc_pct": {
+            "mean": 95.6522,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 8.5446,
+            "sd": 13.8353
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.108361,
+            "sd": 0.160402
+          },
+          "tvd_cr_canonical_run": 0.045078
+        },
+        "cf_paired_kl_gated": {
+          "method": "CF + Paired KL (gated, 2/9)",
+          "contract_acc_pct": {
+            "mean": 95.0935,
+            "sd": 2.2288
+          },
+          "fallback_acc_pct": {
+            "mean": 92.7536,
+            "sd": 5.0205
+          },
+          "over_deletion_pct": {
+            "mean": 4.4131,
+            "sd": 2.9856
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.098437,
+            "sd": 0.045109
+          }
+        },
+        "cf_paired_kl_fixed": {
+          "method": "CF + Paired KL (fixed-budget)",
+          "contract_acc_pct": {
+            "mean": 95.0935,
+            "sd": 2.2288
+          },
+          "fallback_acc_pct": {
+            "mean": 92.7536,
+            "sd": 5.0205
+          },
+          "over_deletion_pct": {
+            "mean": 4.4131,
+            "sd": 2.9856
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.098437,
+            "sd": 0.045109
+          }
+        },
+        "mn_pgbn_default_gated": {
+          "method": "MN-PGBN (default, gated 1/9)",
+          "contract_acc_pct": {
+            "mean": 96.6511,
+            "sd": 1.5022
+          },
+          "fallback_acc_pct": {
+            "mean": 95.6522,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 2.1596,
+            "sd": 1.1728
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.05946,
+            "sd": 0.014082
+          }
+        },
+        "mn_pgbn_fixed_budget": {
+          "method": "MN-PGBN (fixed-budget)",
+          "contract_acc_pct": {
+            "mean": 96.9623,
+            "sd": 1.2361
+          },
+          "fallback_acc_pct": {
+            "mean": 94.2027,
+            "sd": 2.5103
+          },
+          "over_deletion_pct": {
+            "mean": 2.3473,
+            "sd": 1.6983
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.061923,
+            "sd": 0.034772
+          },
+          "tvd_cr_canonical_run": 0.08632
+        }
+      },
+      "per_seed_runs": {
+        "seed_42": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.827103,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.125544,
+            "affected_tvd": 0.525131,
+            "unaffected_tvd": 0.006879,
+            "over_retention_rate": 1.0,
+            "over_deletion_rate": 0.002817,
+            "tvd_cr": 0.167008
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.943925,
+            "fallback_revert_acc": 1.0,
+            "overall_tvd": 0.0,
+            "affected_tvd": 0.0,
+            "unaffected_tvd": 0.0,
+            "over_retention_rate": 0.44,
+            "over_deletion_rate": 0.002817,
+            "compute": {
+              "estimated_tflops": 152100.46,
+              "wall_clock_sec": 1233.08,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.992991,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.057847,
+            "affected_tvd": 0.240502,
+            "over_retention_rate": 0.04,
+            "over_deletion_rate": 0.0,
+            "compute": {
+              "estimated_tflops": 160567.4009,
+              "wall_clock_sec": 1289.32,
+              "flops_ratio_vs_std_retrain": 1.0557
+            },
+            "tvd_cr": 0.00175
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.803738,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.225699,
+            "affected_tvd": 0.739663,
+            "unaffected_tvd": 0.073067,
+            "over_retention_rate": 0.36,
+            "over_deletion_rate": 0.070423,
+            "compute": {
+              "estimated_tflops": 28160.181,
+              "wall_clock_sec": 85.98,
+              "flops_ratio_vs_std_retrain": 0.1851
+            },
+            "tvd_cr": 0.264384
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.848131,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.144057,
+            "affected_tvd": 0.58842,
+            "unaffected_tvd": 0.012095,
+            "over_retention_rate": 0.48,
+            "over_deletion_rate": 0.002817,
+            "compute": {
+              "estimated_tflops": 32974.9161,
+              "wall_clock_sec": 117.66,
+              "flops_ratio_vs_std_retrain": 0.2168
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.96729,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.070699,
+            "affected_tvd": 0.235835,
+            "unaffected_tvd": 0.021658,
+            "over_retention_rate": 0.18,
+            "over_deletion_rate": 0.011268,
+            "compute": {
+              "estimated_tflops": 32974.9161,
+              "wall_clock_sec": 114.92,
+              "flops_ratio_vs_std_retrain": 0.2168
+            },
+            "tvd_cr": 0.045078
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.929907,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.167883,
+            "affected_tvd": 0.258229,
+            "unaffected_tvd": 0.141052,
+            "over_retention_rate": 0.04,
+            "over_deletion_rate": 0.076056,
+            "compute": {
+              "estimated_tflops": 40526.8211,
+              "wall_clock_sec": 183.92,
+              "flops_ratio_vs_std_retrain": 0.2664
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00312
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.929907,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.167883,
+            "affected_tvd": 0.258229,
+            "unaffected_tvd": 0.141052,
+            "over_retention_rate": 0.04,
+            "over_deletion_rate": 0.076056,
+            "compute": {
+              "estimated_tflops": 40526.8211,
+              "wall_clock_sec": 183.92,
+              "flops_ratio_vs_std_retrain": 0.2664
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00312
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.96028,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.110261,
+            "affected_tvd": 0.285444,
+            "unaffected_tvd": 0.058237,
+            "over_retention_rate": 0.14,
+            "over_deletion_rate": 0.025352,
+            "compute": {
+              "estimated_tflops": 40526.8211,
+              "wall_clock_sec": 184.93,
+              "flops_ratio_vs_std_retrain": 0.2664
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.8873,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00176
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.96028,
+            "fallback_revert_acc": 0.95652,
+            "overall_tvd": 0.13647,
+            "unaffected_tvd": 0.10205,
+            "over_retention_rate": 0.04,
+            "over_deletion_rate": 0.03944,
+            "tvd_cr": 0.08632,
+            "compute": {
+              "estimated_tflops": 40658.8932,
+              "wall_clock_sec": 497.49,
+              "flops_ratio_vs_std_retrain": 0.2673
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true
+            }
+          }
+        },
+        "seed_101": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.829439,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.123131,
+            "affected_tvd": 0.524566,
+            "unaffected_tvd": 0.003916,
+            "over_retention_rate": 1.0,
+            "over_deletion_rate": 0.0
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.943925,
+            "fallback_revert_acc": 1.0,
+            "overall_tvd": 0.0,
+            "affected_tvd": 0.0,
+            "unaffected_tvd": 0.0,
+            "over_retention_rate": 0.44,
+            "over_deletion_rate": 0.002817,
+            "compute": {
+              "estimated_tflops": 152100.46,
+              "wall_clock_sec": 1233.08,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.990654,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.060142,
+            "affected_tvd": 0.250557,
+            "over_retention_rate": 0.06,
+            "over_deletion_rate": 0.0,
+            "compute": {
+              "estimated_tflops": 160567.4009,
+              "wall_clock_sec": 1268.06,
+              "flops_ratio_vs_std_retrain": 1.0557
+            }
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.806075,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.222636,
+            "affected_tvd": 0.634862,
+            "unaffected_tvd": 0.100217,
+            "over_retention_rate": 0.26,
+            "over_deletion_rate": 0.107042,
+            "compute": {
+              "estimated_tflops": 28136.7074,
+              "wall_clock_sec": 85.31,
+              "flops_ratio_vs_std_retrain": 0.185
+            }
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.869159,
+            "fallback_revert_acc": 0.086957,
+            "overall_tvd": 0.171057,
+            "affected_tvd": 0.525794,
+            "unaffected_tvd": 0.06571,
+            "over_retention_rate": 0.26,
+            "over_deletion_rate": 0.025352,
+            "compute": {
+              "estimated_tflops": 33173.5724,
+              "wall_clock_sec": 109.34,
+              "flops_ratio_vs_std_retrain": 0.2181
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.78972,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.294591,
+            "affected_tvd": 0.298414,
+            "unaffected_tvd": 0.293455,
+            "over_retention_rate": 0.04,
+            "over_deletion_rate": 0.24507,
+            "compute": {
+              "estimated_tflops": 33173.5724,
+              "wall_clock_sec": 109.69,
+              "flops_ratio_vs_std_retrain": 0.2181
+            }
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.948598,
+            "fallback_revert_acc": 0.869565,
+            "overall_tvd": 0.148932,
+            "affected_tvd": 0.303373,
+            "unaffected_tvd": 0.103068,
+            "over_retention_rate": 0.08,
+            "over_deletion_rate": 0.039437,
+            "compute": {
+              "estimated_tflops": 40664.7333,
+              "wall_clock_sec": 174.76,
+              "flops_ratio_vs_std_retrain": 0.2674
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9571,
+              "val_pos_acc": 0.9714,
+              "val_anchor_kl": 0.00741
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.948598,
+            "fallback_revert_acc": 0.869565,
+            "overall_tvd": 0.148932,
+            "affected_tvd": 0.303373,
+            "unaffected_tvd": 0.103068,
+            "over_retention_rate": 0.08,
+            "over_deletion_rate": 0.039437,
+            "compute": {
+              "estimated_tflops": 40664.7333,
+              "wall_clock_sec": 174.76,
+              "flops_ratio_vs_std_retrain": 0.2674
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9571,
+              "val_pos_acc": 0.9714,
+              "val_anchor_kl": 0.00741
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.955607,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.113424,
+            "affected_tvd": 0.2458,
+            "unaffected_tvd": 0.074113,
+            "over_retention_rate": 0.14,
+            "over_deletion_rate": 0.030986,
+            "compute": {
+              "estimated_tflops": 40664.7333,
+              "wall_clock_sec": 178.06,
+              "flops_ratio_vs_std_retrain": 0.2674
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9286,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00079
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.96495,
+            "fallback_revert_acc": 0.91304,
+            "overall_tvd": 0.09045,
+            "unaffected_tvd": 0.04308,
+            "over_retention_rate": 0.08,
+            "over_deletion_rate": 0.02535,
+            "tvd_cr": 0.04171,
+            "compute": {
+              "estimated_tflops": 40846.3041,
+              "wall_clock_sec": 509.29,
+              "flops_ratio_vs_std_retrain": 0.2685
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true
+            }
+          }
+        },
+        "seed_202": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.829439,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.123006,
+            "affected_tvd": 0.525097,
+            "unaffected_tvd": 0.003597,
+            "over_retention_rate": 1.0,
+            "over_deletion_rate": 0.0
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.943925,
+            "fallback_revert_acc": 1.0,
+            "overall_tvd": 0.0,
+            "affected_tvd": 0.0,
+            "unaffected_tvd": 0.0,
+            "over_retention_rate": 0.44,
+            "over_deletion_rate": 0.002817,
+            "compute": {
+              "estimated_tflops": 152100.46,
+              "wall_clock_sec": 1233.08,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.990654,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.060169,
+            "affected_tvd": 0.250681,
+            "over_retention_rate": 0.06,
+            "over_deletion_rate": 0.0,
+            "compute": {
+              "estimated_tflops": 160567.4009,
+              "wall_clock_sec": 1261.24,
+              "flops_ratio_vs_std_retrain": 1.0557
+            }
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.827103,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.196478,
+            "affected_tvd": 0.742382,
+            "unaffected_tvd": 0.034362,
+            "over_retention_rate": 0.26,
+            "over_deletion_rate": 0.047887,
+            "compute": {
+              "estimated_tflops": 28234.8543,
+              "wall_clock_sec": 88.3,
+              "flops_ratio_vs_std_retrain": 0.1856
+            }
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.857477,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.154196,
+            "affected_tvd": 0.604716,
+            "unaffected_tvd": 0.020405,
+            "over_retention_rate": 0.26,
+            "over_deletion_rate": 0.005634,
+            "compute": {
+              "estimated_tflops": 32943.9771,
+              "wall_clock_sec": 111.53,
+              "flops_ratio_vs_std_retrain": 0.2166
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.981308,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.072308,
+            "affected_tvd": 0.282217,
+            "unaffected_tvd": 0.009971,
+            "over_retention_rate": 0.14,
+            "over_deletion_rate": 0.0,
+            "compute": {
+              "estimated_tflops": 32943.9771,
+              "wall_clock_sec": 112.0,
+              "flops_ratio_vs_std_retrain": 0.2166
+            }
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.974299,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.101264,
+            "affected_tvd": 0.269875,
+            "unaffected_tvd": 0.051191,
+            "over_retention_rate": 0.08,
+            "over_deletion_rate": 0.016901,
+            "compute": {
+              "estimated_tflops": 40527.2936,
+              "wall_clock_sec": 170.38,
+              "flops_ratio_vs_std_retrain": 0.2665
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9714,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00365
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.974299,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.101264,
+            "affected_tvd": 0.269875,
+            "unaffected_tvd": 0.051191,
+            "over_retention_rate": 0.08,
+            "over_deletion_rate": 0.016901,
+            "compute": {
+              "estimated_tflops": 40527.2936,
+              "wall_clock_sec": 170.38,
+              "flops_ratio_vs_std_retrain": 0.2665
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9714,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00365
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.983645,
+            "fallback_revert_acc": 0.956522,
+            "overall_tvd": 0.096079,
+            "affected_tvd": 0.264616,
+            "unaffected_tvd": 0.046029,
+            "over_retention_rate": 0.06,
+            "over_deletion_rate": 0.008451,
+            "compute": {
+              "estimated_tflops": 40515.6702,
+              "wall_clock_sec": 170.55,
+              "flops_ratio_vs_std_retrain": 0.2664
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00145
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.98364,
+            "fallback_revert_acc": 0.95652,
+            "overall_tvd": 0.10082,
+            "unaffected_tvd": 0.04064,
+            "over_retention_rate": 0.08,
+            "over_deletion_rate": 0.00563,
+            "tvd_cr": 0.05231,
+            "compute": {
+              "estimated_tflops": 40650.067,
+              "wall_clock_sec": 510.62,
+              "flops_ratio_vs_std_retrain": 0.2673
+            },
+            "optimization_diagnostics": {
+              "steps_run": 64,
+              "early_stopped": false,
+              "validation_gate_passed": true
+            }
+          }
+        }
+      }
+    },
+    "sopbench": {
+      "dataset_contract": {
+        "benchmark_name": "SOP-Bench",
+        "n_sources": 16,
+        "withdrawn_source_id": "SOP_00",
+        "n_train_records": 932,
+        "n_d0_prior_records": 128,
+        "n_candidates_CA": 317,
+        "n_eval_queries": 528,
+        "eval_denominators": {
+          "or_lost": 101,
+          "fb_fallback": 48,
+          "od_retained": 379
+        },
+        "train_eval_exact_overlap": 0
+      },
+      "summary_3seed": {
+        "pre_withdrawal": {
+          "method": "Pre-Withdrawal",
+          "contract_acc_pct": {
+            "mean": 70.3914,
+            "sd": 0.4766
+          },
+          "fallback_acc_pct": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 1.9349,
+            "sd": 0.664
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.024721,
+            "sd": 0.006652
+          },
+          "tvd_cr_canonical_run": 0.287456
+        },
+        "std_gold_retrain": {
+          "method": "Std. Gold Retrain",
+          "contract_acc_pct": {
+            "mean": 84.6591,
+            "sd": 0.0
+          },
+          "fallback_acc_pct": {
+            "mean": 89.5833,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 2.1108,
+            "sd": 0.0
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.0,
+            "sd": 0.0
+          }
+        },
+        "contracted_gold_retrain": {
+          "method": "Contracted Gold Retrain",
+          "contract_acc_pct": {
+            "mean": 96.4647,
+            "sd": 1.396
+          },
+          "fallback_acc_pct": {
+            "mean": 93.0556,
+            "sd": 2.4056
+          },
+          "over_deletion_pct": {
+            "mean": 2.9024,
+            "sd": 1.5831
+          },
+          "tvd_cr_canonical_run": 0.025025
+        },
+        "csd_coarse": {
+          "method": "CSD (Coarse)",
+          "contract_acc_pct": {
+            "mean": 75.5682,
+            "sd": 1.8653
+          },
+          "fallback_acc_pct": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 20.7564,
+            "sd": 2.6429
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.04794,
+            "sd": 0.016364
+          },
+          "tvd_cr_canonical_run": 0.2294
+        },
+        "cf_filtered_csd": {
+          "method": "CF-Filtered CSD",
+          "contract_acc_pct": {
+            "mean": 85.1641,
+            "sd": 3.114
+          },
+          "fallback_acc_pct": {
+            "mean": 4.1667,
+            "sd": 5.512
+          },
+          "over_deletion_pct": {
+            "mean": 7.4758,
+            "sd": 3.8448
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.063972,
+            "sd": 0.035914
+          }
+        },
+        "cf_relabeled_csd": {
+          "method": "CF-Relabeled CSD",
+          "contract_acc_pct": {
+            "mean": 95.3283,
+            "sd": 1.6547
+          },
+          "fallback_acc_pct": {
+            "mean": 98.6111,
+            "sd": 1.2028
+          },
+          "over_deletion_pct": {
+            "mean": 5.6289,
+            "sd": 2.4516
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.048551,
+            "sd": 0.019449
+          },
+          "tvd_cr_canonical_run": 0.044657
+        },
+        "cf_paired_kl_gated": {
+          "method": "CF + Paired KL (gated, 2/9)",
+          "contract_acc_pct": {
+            "mean": 96.7172,
+            "sd": 0.8541
+          },
+          "fallback_acc_pct": {
+            "mean": 93.75,
+            "sd": 3.6084
+          },
+          "over_deletion_pct": {
+            "mean": 2.4626,
+            "sd": 1.0663
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.037992,
+            "sd": 0.015964
+          }
+        },
+        "cf_paired_kl_fixed": {
+          "method": "CF + Paired KL (fixed-budget)",
+          "contract_acc_pct": {
+            "mean": 96.7172,
+            "sd": 0.8541
+          },
+          "fallback_acc_pct": {
+            "mean": 93.75,
+            "sd": 3.6084
+          },
+          "over_deletion_pct": {
+            "mean": 2.4626,
+            "sd": 1.0663
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.037992,
+            "sd": 0.015964
+          }
+        },
+        "mn_pgbn_default_gated": {
+          "method": "MN-PGBN (default, gated 1/9)",
+          "contract_acc_pct": {
+            "mean": 96.149,
+            "sd": 1.3437
+          },
+          "fallback_acc_pct": {
+            "mean": 91.6667,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 1.9349,
+            "sd": 0.3047
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.028124,
+            "sd": 0.004342
+          }
+        },
+        "mn_pgbn_fixed_budget": {
+          "method": "MN-PGBN (fixed-budget)",
+          "contract_acc_pct": {
+            "mean": 96.8433,
+            "sd": 0.7167
+          },
+          "fallback_acc_pct": {
+            "mean": 91.667,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 1.495,
+            "sd": 0.1524
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.02293,
+            "sd": 0.002969
+          },
+          "tvd_cr_canonical_run": 0.04289
+        }
+      },
+      "per_seed_runs": {
+        "seed_42": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.708333,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.240334,
+            "affected_tvd": 0.573606,
+            "unaffected_tvd": 0.018503,
+            "over_retention_rate": 0.970297,
+            "over_deletion_rate": 0.013193,
+            "tvd_cr": 0.287456
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.846591,
+            "fallback_revert_acc": 0.895833,
+            "overall_tvd": 0.0,
+            "affected_tvd": 0.0,
+            "unaffected_tvd": 0.0,
+            "over_retention_rate": 0.267327,
+            "over_deletion_rate": 0.021108,
+            "compute": {
+              "estimated_tflops": 150498.9817,
+              "wall_clock_sec": 1253.99,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.948864,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.160626,
+            "affected_tvd": 0.359344,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.044855,
+            "compute": {
+              "estimated_tflops": 174851.1466,
+              "wall_clock_sec": 1354.92,
+              "flops_ratio_vs_std_retrain": 1.1618
+            },
+            "tvd_cr": 0.025025
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.770833,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.356274,
+            "affected_tvd": 0.833131,
+            "unaffected_tvd": 0.038872,
+            "over_retention_rate": 0.009901,
+            "over_deletion_rate": 0.187335,
+            "compute": {
+              "estimated_tflops": 21042.3865,
+              "wall_clock_sec": 64.75,
+              "flops_ratio_vs_std_retrain": 0.1398
+            },
+            "tvd_cr": 0.2294
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.863636,
+            "fallback_revert_acc": 0.104167,
+            "overall_tvd": 0.241524,
+            "affected_tvd": 0.528676,
+            "unaffected_tvd": 0.050391,
+            "over_retention_rate": 0.049505,
+            "over_deletion_rate": 0.058047,
+            "compute": {
+              "estimated_tflops": 23264.5734,
+              "wall_clock_sec": 88.8,
+              "flops_ratio_vs_std_retrain": 0.1546
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.971591,
+            "fallback_revert_acc": 0.979167,
+            "overall_tvd": 0.153894,
+            "affected_tvd": 0.344242,
+            "unaffected_tvd": 0.027196,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.029024,
+            "compute": {
+              "estimated_tflops": 23264.5734,
+              "wall_clock_sec": 89.24,
+              "flops_ratio_vs_std_retrain": 0.1546
+            },
+            "tvd_cr": 0.044657
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.958333,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.177929,
+            "affected_tvd": 0.366108,
+            "unaffected_tvd": 0.052675,
+            "over_retention_rate": 0.019802,
+            "over_deletion_rate": 0.026385,
+            "compute": {
+              "estimated_tflops": 19754.3055,
+              "wall_clock_sec": 90.98,
+              "flops_ratio_vs_std_retrain": 0.1313
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.95,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00942
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.958333,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.177929,
+            "affected_tvd": 0.366108,
+            "unaffected_tvd": 0.052675,
+            "over_retention_rate": 0.019802,
+            "over_deletion_rate": 0.026385,
+            "compute": {
+              "estimated_tflops": 19754.3055,
+              "wall_clock_sec": 90.98,
+              "flops_ratio_vs_std_retrain": 0.1313
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.95,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00942
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.94697,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.177176,
+            "affected_tvd": 0.394295,
+            "unaffected_tvd": 0.032659,
+            "over_retention_rate": 0.089109,
+            "over_deletion_rate": 0.015831,
+            "compute": {
+              "estimated_tflops": 19768.367,
+              "wall_clock_sec": 91.03,
+              "flops_ratio_vs_std_retrain": 0.1314
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00878
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.97348,
+            "fallback_revert_acc": 0.91667,
+            "overall_tvd": 0.16148,
+            "unaffected_tvd": 0.02389,
+            "over_retention_rate": 0.0198,
+            "over_deletion_rate": 0.01319,
+            "tvd_cr": 0.04289,
+            "compute": {
+              "estimated_tflops": 19992.16,
+              "wall_clock_sec": 248.69,
+              "flops_ratio_vs_std_retrain": 0.1328
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true
+            }
+          }
+        },
+        "seed_101": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.704545,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.242494,
+            "affected_tvd": 0.570868,
+            "unaffected_tvd": 0.023924,
+            "over_retention_rate": 0.970297,
+            "over_deletion_rate": 0.01847
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.846591,
+            "fallback_revert_acc": 0.895833,
+            "overall_tvd": 0.0,
+            "affected_tvd": 0.0,
+            "unaffected_tvd": 0.0,
+            "over_retention_rate": 0.267327,
+            "over_deletion_rate": 0.021108,
+            "compute": {
+              "estimated_tflops": 150498.9817,
+              "wall_clock_sec": 1253.99,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.969697,
+            "fallback_revert_acc": 0.958333,
+            "overall_tvd": 0.149987,
+            "affected_tvd": 0.344723,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.029024,
+            "compute": {
+              "estimated_tflops": 174851.1466,
+              "wall_clock_sec": 1343.5,
+              "flops_ratio_vs_std_retrain": 1.1618
+            }
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.761364,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.358063,
+            "affected_tvd": 0.838737,
+            "unaffected_tvd": 0.038118,
+            "over_retention_rate": 0.009901,
+            "over_deletion_rate": 0.197889,
+            "compute": {
+              "estimated_tflops": 20983.9293,
+              "wall_clock_sec": 64.15,
+              "flops_ratio_vs_std_retrain": 0.1394
+            }
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.816288,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.277881,
+            "affected_tvd": 0.53807,
+            "unaffected_tvd": 0.104696,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.118734,
+            "compute": {
+              "estimated_tflops": 23172.7202,
+              "wall_clock_sec": 79.48,
+              "flops_ratio_vs_std_retrain": 0.154
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.939394,
+            "fallback_revert_acc": 1.0,
+            "overall_tvd": 0.189401,
+            "affected_tvd": 0.375927,
+            "unaffected_tvd": 0.065247,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.076517,
+            "compute": {
+              "estimated_tflops": 23172.7202,
+              "wall_clock_sec": 79.64,
+              "flops_ratio_vs_std_retrain": 0.154
+            }
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.975379,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.152246,
+            "affected_tvd": 0.349428,
+            "unaffected_tvd": 0.020999,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.013193,
+            "compute": {
+              "estimated_tflops": 19738.4485,
+              "wall_clock_sec": 82.14,
+              "flops_ratio_vs_std_retrain": 0.1312
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.95,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.0018
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.975379,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.152246,
+            "affected_tvd": 0.349428,
+            "unaffected_tvd": 0.020999,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.013193,
+            "compute": {
+              "estimated_tflops": 19738.4485,
+              "wall_clock_sec": 82.14,
+              "flops_ratio_vs_std_retrain": 0.1312
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.95,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.0018
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.964015,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.152241,
+            "affected_tvd": 0.344898,
+            "unaffected_tvd": 0.024006,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.021108,
+            "compute": {
+              "estimated_tflops": 19752.9636,
+              "wall_clock_sec": 82.45,
+              "flops_ratio_vs_std_retrain": 0.1312
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00015
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.97159,
+            "fallback_revert_acc": 0.91667,
+            "overall_tvd": 0.15463,
+            "unaffected_tvd": 0.0196,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.01583,
+            "tvd_cr": 0.03768,
+            "compute": {
+              "estimated_tflops": 20062.4107,
+              "wall_clock_sec": 279.34,
+              "flops_ratio_vs_std_retrain": 0.1333
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true
+            }
+          }
+        },
+        "seed_202": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.698864,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.248108,
+            "affected_tvd": 0.573177,
+            "unaffected_tvd": 0.031736,
+            "over_retention_rate": 0.980198,
+            "over_deletion_rate": 0.026385
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.846591,
+            "fallback_revert_acc": 0.895833,
+            "overall_tvd": 0.0,
+            "affected_tvd": 0.0,
+            "unaffected_tvd": 0.0,
+            "over_retention_rate": 0.267327,
+            "over_deletion_rate": 0.021108,
+            "compute": {
+              "estimated_tflops": 150498.9817,
+              "wall_clock_sec": 1253.99,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.975379,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.145005,
+            "affected_tvd": 0.3398,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.013193,
+            "compute": {
+              "estimated_tflops": 174851.1466,
+              "wall_clock_sec": 1344.68,
+              "flops_ratio_vs_std_retrain": 1.1618
+            }
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.734848,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.371795,
+            "affected_tvd": 0.829965,
+            "unaffected_tvd": 0.06683,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.237467,
+            "compute": {
+              "estimated_tflops": 21094.38,
+              "wall_clock_sec": 64.23,
+              "flops_ratio_vs_std_retrain": 0.1402
+            }
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.875,
+            "fallback_revert_acc": 0.020833,
+            "overall_tvd": 0.238256,
+            "affected_tvd": 0.540875,
+            "unaffected_tvd": 0.036829,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.047493,
+            "compute": {
+              "estimated_tflops": 23376.8952,
+              "wall_clock_sec": 79.5,
+              "flops_ratio_vs_std_retrain": 0.1553
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.948864,
+            "fallback_revert_acc": 0.979167,
+            "overall_tvd": 0.176923,
+            "affected_tvd": 0.362787,
+            "unaffected_tvd": 0.053209,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.063325,
+            "compute": {
+              "estimated_tflops": 23376.8952,
+              "wall_clock_sec": 79.71,
+              "flops_ratio_vs_std_retrain": 0.1553
+            }
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.967803,
+            "fallback_revert_acc": 0.979167,
+            "overall_tvd": 0.165706,
+            "affected_tvd": 0.354112,
+            "unaffected_tvd": 0.040301,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.034301,
+            "compute": {
+              "estimated_tflops": 19723.6499,
+              "wall_clock_sec": 80.67,
+              "flops_ratio_vs_std_retrain": 0.1311
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 0.95,
+              "val_anchor_kl": 0.00305
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.967803,
+            "fallback_revert_acc": 0.979167,
+            "overall_tvd": 0.165706,
+            "affected_tvd": 0.354112,
+            "unaffected_tvd": 0.040301,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.034301,
+            "compute": {
+              "estimated_tflops": 19723.6499,
+              "wall_clock_sec": 80.67,
+              "flops_ratio_vs_std_retrain": 0.1311
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 0.95,
+              "val_anchor_kl": 0.00305
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.973485,
+            "fallback_revert_acc": 0.916667,
+            "overall_tvd": 0.151646,
+            "affected_tvd": 0.337851,
+            "unaffected_tvd": 0.027706,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.021108,
+            "compute": {
+              "estimated_tflops": 19733.1755,
+              "wall_clock_sec": 81.83,
+              "flops_ratio_vs_std_retrain": 0.1311
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.95,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00015
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.96023,
+            "fallback_revert_acc": 0.91667,
+            "overall_tvd": 0.16856,
+            "unaffected_tvd": 0.0253,
+            "over_retention_rate": 0.06931,
+            "over_deletion_rate": 0.01583,
+            "tvd_cr": 0.05595,
+            "compute": {
+              "estimated_tflops": 20031.3772,
+              "wall_clock_sec": 283.47,
+              "flops_ratio_vs_std_retrain": 0.1331
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true
+            }
+          }
+        }
+      }
+    },
+    "tau2": {
+      "dataset_contract": {
+        "benchmark_name": "tau2-bench",
+        "n_sources": 12,
+        "withdrawn_source_id": "POL_00",
+        "n_train_records": 222,
+        "n_d0_prior_records": 56,
+        "n_candidates_CA": 87,
+        "n_eval_queries": 88,
+        "eval_denominators": {
+          "or_lost": 6,
+          "fb_fallback": 17,
+          "od_retained": 65
+        },
+        "train_eval_exact_overlap": 0
+      },
+      "summary_3seed": {
+        "pre_withdrawal": {
+          "method": "Pre-Withdrawal",
+          "contract_acc_pct": {
+            "mean": 67.0455,
+            "sd": 1.1364
+          },
+          "fallback_acc_pct": {
+            "mean": 0.0,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 9.7436,
+            "sd": 1.7764
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.168483,
+            "sd": 0.00344
+          },
+          "tvd_cr_canonical_run": 0.350761
+        },
+        "std_gold_retrain": {
+          "method": "Std. Gold Retrain",
+          "contract_acc_pct": {
+            "mean": 81.4394,
+            "sd": 2.6243
+          },
+          "fallback_acc_pct": {
+            "mean": 84.3137,
+            "sd": 16.9809
+          },
+          "over_deletion_pct": {
+            "mean": 16.4103,
+            "sd": 0.8883
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.052441,
+            "sd": 0.0
+          }
+        },
+        "contracted_gold_retrain": {
+          "method": "Contracted Gold Retrain",
+          "contract_acc_pct": {
+            "mean": 75.0,
+            "sd": 1.1364
+          },
+          "fallback_acc_pct": {
+            "mean": 70.5882,
+            "sd": 0.0
+          },
+          "over_deletion_pct": {
+            "mean": 23.0769,
+            "sd": 1.5385
+          },
+          "tvd_cr_canonical_run": 0.072581
+        },
+        "csd_coarse": {
+          "method": "CSD (Coarse)",
+          "contract_acc_pct": {
+            "mean": 66.6667,
+            "sd": 1.7358
+          },
+          "fallback_acc_pct": {
+            "mean": 82.3529,
+            "sd": 20.3771
+          },
+          "over_deletion_pct": {
+            "mean": 36.9231,
+            "sd": 1.5385
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.159494,
+            "sd": 0.023618
+          },
+          "tvd_cr_canonical_run": 0.30807
+        },
+        "cf_filtered_csd": {
+          "method": "CF-Filtered CSD",
+          "contract_acc_pct": {
+            "mean": 76.5151,
+            "sd": 4.5926
+          },
+          "fallback_acc_pct": {
+            "mean": 68.6274,
+            "sd": 26.525
+          },
+          "over_deletion_pct": {
+            "mean": 21.0256,
+            "sd": 6.4051
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.139673,
+            "sd": 0.019314
+          }
+        },
+        "cf_relabeled_csd": {
+          "method": "CF-Relabeled CSD",
+          "contract_acc_pct": {
+            "mean": 71.5909,
+            "sd": 7.4516
+          },
+          "fallback_acc_pct": {
+            "mean": 62.7451,
+            "sd": 8.9854
+          },
+          "over_deletion_pct": {
+            "mean": 26.6666,
+            "sd": 10.4721
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.235346,
+            "sd": 0.110632
+          },
+          "tvd_cr_canonical_run": 0.211611
+        },
+        "cf_paired_kl_gated": {
+          "method": "CF + Paired KL (gated, 2/9)",
+          "contract_acc_pct": {
+            "mean": 73.1061,
+            "sd": 6.5608
+          },
+          "fallback_acc_pct": {
+            "mean": 50.9804,
+            "sd": 13.5847
+          },
+          "over_deletion_pct": {
+            "mean": 21.0256,
+            "sd": 10.0099
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.202927,
+            "sd": 0.04168
+          }
+        },
+        "cf_paired_kl_fixed": {
+          "method": "CF + Paired KL (fixed-budget)",
+          "contract_acc_pct": {
+            "mean": 71.9697,
+            "sd": 9.7974
+          },
+          "fallback_acc_pct": {
+            "mean": 64.7059,
+            "sd": 5.8824
+          },
+          "over_deletion_pct": {
+            "mean": 24.6154,
+            "sd": 15.6137
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.217872,
+            "sd": 0.091224
+          }
+        },
+        "mn_pgbn_default_gated": {
+          "method": "MN-PGBN (default, gated 1/9)",
+          "contract_acc_pct": {
+            "mean": 73.8636,
+            "sd": 6.0131
+          },
+          "fallback_acc_pct": {
+            "mean": 52.9412,
+            "sd": 26.9563
+          },
+          "over_deletion_pct": {
+            "mean": 20.5128,
+            "sd": 3.553
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.178104,
+            "sd": 0.010037
+          }
+        },
+        "mn_pgbn_fixed_budget": {
+          "method": "MN-PGBN (fixed-budget)",
+          "contract_acc_pct": {
+            "mean": 75.3787,
+            "sd": 3.9905
+          },
+          "fallback_acc_pct": {
+            "mean": 60.7847,
+            "sd": 3.396
+          },
+          "over_deletion_pct": {
+            "mean": 19.9997,
+            "sd": 5.5469
+          },
+          "unaffected_ret_tvd": {
+            "mean": 0.173117,
+            "sd": 0.003883
+          },
+          "tvd_cr_canonical_run": 0.15804
+        }
+      },
+      "per_seed_runs": {
+        "seed_42": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.670455,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.356986,
+            "affected_tvd": 0.565742,
+            "unaffected_tvd": 0.166383,
+            "over_retention_rate": 0.666667,
+            "over_deletion_rate": 0.107692,
+            "tvd_cr": 0.350761
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.829545,
+            "fallback_revert_acc": 0.941176,
+            "overall_tvd": 0.09969,
+            "affected_tvd": 0.151439,
+            "unaffected_tvd": 0.052441,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.169231,
+            "compute": {
+              "estimated_tflops": 47721.16,
+              "wall_clock_sec": 259.59,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.75,
+            "fallback_revert_acc": 0.705882,
+            "overall_tvd": 0.182128,
+            "affected_tvd": 0.275174,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.230769,
+            "compute": {
+              "estimated_tflops": 52757.7793,
+              "wall_clock_sec": 625.47,
+              "flops_ratio_vs_std_retrain": 1.1055
+            },
+            "tvd_cr": 0.072581
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.670455,
+            "fallback_revert_acc": 0.941176,
+            "overall_tvd": 0.317569,
+            "affected_tvd": 0.508499,
+            "unaffected_tvd": 0.143243,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.384615,
+            "compute": {
+              "estimated_tflops": 16141.9595,
+              "wall_clock_sec": 104.89,
+              "flops_ratio_vs_std_retrain": 0.3383
+            },
+            "tvd_cr": 0.30807
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.772727,
+            "fallback_revert_acc": 0.941176,
+            "overall_tvd": 0.183052,
+            "affected_tvd": 0.239558,
+            "unaffected_tvd": 0.13146,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.261538,
+            "compute": {
+              "estimated_tflops": 17243.6125,
+              "wall_clock_sec": 87.37,
+              "flops_ratio_vs_std_retrain": 0.3613
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.727273,
+            "fallback_revert_acc": 0.529412,
+            "overall_tvd": 0.253375,
+            "affected_tvd": 0.351061,
+            "unaffected_tvd": 0.164184,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.230769,
+            "compute": {
+              "estimated_tflops": 17243.6125,
+              "wall_clock_sec": 87.69,
+              "flops_ratio_vs_std_retrain": 0.3613
+            },
+            "tvd_cr": 0.211611
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.693182,
+            "fallback_revert_acc": 0.352941,
+            "overall_tvd": 0.319263,
+            "affected_tvd": 0.434573,
+            "unaffected_tvd": 0.213979,
+            "over_retention_rate": 0.333333,
+            "over_deletion_rate": 0.215385,
+            "compute": {
+              "estimated_tflops": 31253.4806,
+              "wall_clock_sec": 189.5,
+              "flops_ratio_vs_std_retrain": 0.6549
+            },
+            "optimization_diagnostics": {
+              "steps_run": 17,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": true,
+              "val_narrow_acc": 0.7857,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.01725
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.613636,
+            "fallback_revert_acc": 0.647059,
+            "overall_tvd": 0.302551,
+            "affected_tvd": 0.280439,
+            "unaffected_tvd": 0.322739,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.415385,
+            "compute": {
+              "estimated_tflops": 20528.8211,
+              "wall_clock_sec": 132.7,
+              "flops_ratio_vs_std_retrain": 0.4302
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "validation_gate_passed": false,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.7857,
+              "val_pos_acc": 0.7857,
+              "val_anchor_kl": 0.00113
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.693182,
+            "fallback_revert_acc": 0.235294,
+            "overall_tvd": 0.306965,
+            "affected_tvd": 0.447027,
+            "unaffected_tvd": 0.179083,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.184615,
+            "compute": {
+              "estimated_tflops": 31306.2679,
+              "wall_clock_sec": 223.07,
+              "flops_ratio_vs_std_retrain": 0.656
+            },
+            "optimization_diagnostics": {
+              "steps_run": 17,
+              "early_stopped": false,
+              "validation_gate_passed": false,
+              "retried_conservatively": true,
+              "val_narrow_acc": 0.7143,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00075
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.71591,
+            "fallback_revert_acc": 0.58824,
+            "overall_tvd": 0.2543,
+            "unaffected_tvd": 0.17001,
+            "over_retention_rate": 0.16667,
+            "over_deletion_rate": 0.24615,
+            "tvd_cr": 0.15804,
+            "compute": {
+              "estimated_tflops": 26700.9241,
+              "wall_clock_sec": 310.4,
+              "flops_ratio_vs_std_retrain": 0.5595
+            },
+            "optimization_diagnostics": {
+              "steps_run": 36,
+              "early_stopped": false,
+              "validation_gate_passed": false
+            }
+          },
+          "contracted_retrain_oracle_single_run": {
+            "method": "Contracted Retrain (Oracle, single-run reference)",
+            "overall_contract_acc": 0.693182,
+            "fallback_revert_acc": 0.647059,
+            "overall_tvd": 0.258107,
+            "affected_tvd": 0.266848,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.307692,
+            "compute": {
+              "estimated_tflops": 52757.7793,
+              "wall_clock_sec": 1086.34,
+              "flops_ratio_vs_std_retrain": 1.1055
+            }
+          }
+        },
+        "seed_101": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.659091,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.369203,
+            "affected_tvd": 0.591089,
+            "unaffected_tvd": 0.166612,
+            "over_retention_rate": 0.833333,
+            "over_deletion_rate": 0.107692
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.784091,
+            "fallback_revert_acc": 0.647059,
+            "overall_tvd": 0.09969,
+            "affected_tvd": 0.151439,
+            "unaffected_tvd": 0.052441,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.153846,
+            "compute": {
+              "estimated_tflops": 47721.16,
+              "wall_clock_sec": 259.59,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.761364,
+            "fallback_revert_acc": 0.705882,
+            "overall_tvd": 0.173732,
+            "affected_tvd": 0.226561,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.215385,
+            "compute": {
+              "estimated_tflops": 52757.7793,
+              "wall_clock_sec": 1033.52,
+              "flops_ratio_vs_std_retrain": 1.1055
+            }
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.647727,
+            "fallback_revert_acc": 0.588235,
+            "overall_tvd": 0.347255,
+            "affected_tvd": 0.564771,
+            "unaffected_tvd": 0.148654,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.353846,
+            "compute": {
+              "estimated_tflops": 16341.4284,
+              "wall_clock_sec": 90.2,
+              "flops_ratio_vs_std_retrain": 0.3424
+            }
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.715909,
+            "fallback_revert_acc": 0.411765,
+            "overall_tvd": 0.278325,
+            "affected_tvd": 0.406018,
+            "unaffected_tvd": 0.161736,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.230769,
+            "compute": {
+              "estimated_tflops": 17144.2749,
+              "wall_clock_sec": 115.68,
+              "flops_ratio_vs_std_retrain": 0.3593
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.636364,
+            "fallback_revert_acc": 0.705882,
+            "overall_tvd": 0.326135,
+            "affected_tvd": 0.285973,
+            "unaffected_tvd": 0.362804,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.384615,
+            "compute": {
+              "estimated_tflops": 17144.2749,
+              "wall_clock_sec": 87.3,
+              "flops_ratio_vs_std_retrain": 0.3593
+            }
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.693182,
+            "fallback_revert_acc": 0.588235,
+            "overall_tvd": 0.275036,
+            "affected_tvd": 0.315636,
+            "unaffected_tvd": 0.237967,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.307692,
+            "compute": {
+              "estimated_tflops": 27910.2873,
+              "wall_clock_sec": 180.31,
+              "flops_ratio_vs_std_retrain": 0.5849
+            },
+            "optimization_diagnostics": {
+              "steps_run": 11,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": true,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 0.9286,
+              "val_anchor_kl": 0.00359
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.738636,
+            "fallback_revert_acc": 0.705882,
+            "overall_tvd": 0.204626,
+            "affected_tvd": 0.238121,
+            "unaffected_tvd": 0.174043,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.215385,
+            "compute": {
+              "estimated_tflops": 20392.1185,
+              "wall_clock_sec": 140.77,
+              "flops_ratio_vs_std_retrain": 0.4273
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "validation_gate_passed": false,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.5714,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00295
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.715909,
+            "fallback_revert_acc": 0.588235,
+            "overall_tvd": 0.205079,
+            "affected_tvd": 0.246113,
+            "unaffected_tvd": 0.167614,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.246154,
+            "compute": {
+              "estimated_tflops": 20482.7243,
+              "wall_clock_sec": 154.26,
+              "flops_ratio_vs_std_retrain": 0.4292
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.9286,
+              "val_pos_acc": 0.9286,
+              "val_anchor_kl": 0.0024
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.75,
+            "fallback_revert_acc": 0.64706,
+            "overall_tvd": 0.2428,
+            "unaffected_tvd": 0.17747,
+            "over_retention_rate": 0.16667,
+            "over_deletion_rate": 0.21538,
+            "tvd_cr": 0.16923,
+            "compute": {
+              "estimated_tflops": 21271.8873,
+              "wall_clock_sec": 243.97,
+              "flops_ratio_vs_std_retrain": 0.4458
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true
+            }
+          }
+        },
+        "seed_202": {
+          "pre_withdrawal": {
+            "method": "Pre-Withdrawal",
+            "overall_contract_acc": 0.681818,
+            "fallback_revert_acc": 0.0,
+            "overall_tvd": 0.379503,
+            "affected_tvd": 0.606271,
+            "unaffected_tvd": 0.172453,
+            "over_retention_rate": 0.833333,
+            "over_deletion_rate": 0.076923
+          },
+          "std_gold_retrain": {
+            "method": "Std. Gold Retrain",
+            "overall_contract_acc": 0.829545,
+            "fallback_revert_acc": 0.941176,
+            "overall_tvd": 0.09969,
+            "affected_tvd": 0.151439,
+            "unaffected_tvd": 0.052441,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.169231,
+            "compute": {
+              "estimated_tflops": 47721.16,
+              "wall_clock_sec": 259.59,
+              "flops_ratio_vs_std_retrain": 1.0
+            }
+          },
+          "contracted_gold_retrain": {
+            "method": "Contracted Gold Retrain",
+            "overall_contract_acc": 0.738636,
+            "fallback_revert_acc": 0.705882,
+            "overall_tvd": 0.214298,
+            "affected_tvd": 0.289733,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.246154,
+            "compute": {
+              "estimated_tflops": 52757.7793,
+              "wall_clock_sec": 1029.58,
+              "flops_ratio_vs_std_retrain": 1.1055
+            }
+          },
+          "csd_coarse": {
+            "method": "CSD (Coarse)",
+            "overall_contract_acc": 0.681818,
+            "fallback_revert_acc": 0.941176,
+            "overall_tvd": 0.344226,
+            "affected_tvd": 0.51688,
+            "unaffected_tvd": 0.186586,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.369231,
+            "compute": {
+              "estimated_tflops": 16188.4531,
+              "wall_clock_sec": 107.99,
+              "flops_ratio_vs_std_retrain": 0.3392
+            }
+          },
+          "cf_filtered_csd": {
+            "method": "CF-Filtered CSD",
+            "overall_contract_acc": 0.806818,
+            "fallback_revert_acc": 0.705882,
+            "overall_tvd": 0.187056,
+            "affected_tvd": 0.254119,
+            "unaffected_tvd": 0.125824,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.138462,
+            "compute": {
+              "estimated_tflops": 17376.9131,
+              "wall_clock_sec": 125.13,
+              "flops_ratio_vs_std_retrain": 0.3641
+            }
+          },
+          "cf_relabeled_csd": {
+            "method": "CF-Relabeled CSD",
+            "overall_contract_acc": 0.784091,
+            "fallback_revert_acc": 0.647059,
+            "overall_tvd": 0.231082,
+            "affected_tvd": 0.28807,
+            "unaffected_tvd": 0.17905,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.184615,
+            "compute": {
+              "estimated_tflops": 17376.9131,
+              "wall_clock_sec": 89.35,
+              "flops_ratio_vs_std_retrain": 0.3641
+            }
+          },
+          "cf_paired_kl_gated": {
+            "method": "CF + Paired KL (gated, 2/9)",
+            "overall_contract_acc": 0.806818,
+            "fallback_revert_acc": 0.588235,
+            "overall_tvd": 0.250189,
+            "affected_tvd": 0.352433,
+            "unaffected_tvd": 0.156835,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.107692,
+            "compute": {
+              "estimated_tflops": 20444.6034,
+              "wall_clock_sec": 127.03,
+              "flops_ratio_vs_std_retrain": 0.4284
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.7857,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00245
+            }
+          },
+          "cf_paired_kl_fixed": {
+            "method": "CF + Paired KL (fixed-budget)",
+            "overall_contract_acc": 0.806818,
+            "fallback_revert_acc": 0.588235,
+            "overall_tvd": 0.250189,
+            "affected_tvd": 0.352433,
+            "unaffected_tvd": 0.156835,
+            "over_retention_rate": 0.166667,
+            "over_deletion_rate": 0.107692,
+            "compute": {
+              "estimated_tflops": 20444.6034,
+              "wall_clock_sec": 127.03,
+              "flops_ratio_vs_std_retrain": 0.4284
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": false,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 0.7857,
+              "val_pos_acc": 1.0,
+              "val_anchor_kl": 0.00245
+            }
+          },
+          "mn_pgbn_default_gated": {
+            "method": "MN-PGBN (default, gated 1/9)",
+            "overall_contract_acc": 0.806818,
+            "fallback_revert_acc": 0.764706,
+            "overall_tvd": 0.236916,
+            "affected_tvd": 0.290912,
+            "unaffected_tvd": 0.187616,
+            "over_retention_rate": 0.0,
+            "over_deletion_rate": 0.184615,
+            "compute": {
+              "estimated_tflops": 20436.2685,
+              "wall_clock_sec": 149.0,
+              "flops_ratio_vs_std_retrain": 0.4282
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true,
+              "retried_conservatively": false,
+              "val_narrow_acc": 1.0,
+              "val_pos_acc": 0.9286,
+              "val_anchor_kl": 0.01174
+            }
+          },
+          "mn_pgbn_fixed_budget": {
+            "method": "MN-PGBN (fixed-budget)",
+            "overall_contract_acc": 0.79545,
+            "fallback_revert_acc": 0.58824,
+            "overall_tvd": 0.2357,
+            "unaffected_tvd": 0.17187,
+            "over_retention_rate": 0.16667,
+            "over_deletion_rate": 0.13846,
+            "tvd_cr": 0.1772,
+            "compute": {
+              "estimated_tflops": 20711.5448,
+              "wall_clock_sec": 241.78,
+              "flops_ratio_vs_std_retrain": 0.434
+            },
+            "optimization_diagnostics": {
+              "steps_run": 28,
+              "early_stopped": true,
+              "validation_gate_passed": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
