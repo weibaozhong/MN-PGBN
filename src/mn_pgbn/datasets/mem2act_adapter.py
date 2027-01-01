@@ -43,12 +43,12 @@ class Mem2ActAdapterConfig:
     data_root: str = "data/raw/Mem2ActBench/Mem2ACTBench"
     num_sources: int = 16
     target_withdraw_source: str = "MEM_00"
-    max_exclusive: int = 16
-    max_redundant: int = 16
-    max_complementary: int = 12
-    max_partial_fallback: int = 10
-    max_unaffected: int = 66
-    d0_prior_examples: int = 48
+    max_exclusive: int = 25
+    max_redundant: int = 25
+    max_complementary: int = 25
+    max_partial_fallback: int = 24
+    max_unaffected: int = 330
+    d0_prior_examples: int = 74
     train_views_per_qa: int = 2
     seed: int = 42
 

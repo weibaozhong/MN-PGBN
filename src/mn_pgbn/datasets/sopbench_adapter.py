@@ -157,9 +157,9 @@ class SOPBenchAdapterConfig:
         "warehouse_package_inspection",
     )
     target_withdraw_source: str = "SOP_00"
-    max_train_per_family: int = 14
-    max_eval_per_family: int = 10
-    d0_prior_examples: int = 64
+    max_train_per_family: int = 9999
+    max_eval_per_family: int = 9999
+    d0_prior_examples: int = 128
     seed: int = 42
 
 

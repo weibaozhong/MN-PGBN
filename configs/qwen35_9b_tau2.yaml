@@ -1,8 +1,8 @@
-# MN-PGBN on tau2-bench (Sierra Research, Retail + Airline + Telecom Enterprise Policies)
+# MN-PGBN on tau2-bench (Full-Scale Protocol across Retail, Airline & Telecom — Table A.1 & Table A.2)
 experiment:
   name: qwen35_9b_tau2
   output_dir: outputs/qwen35_9b_tau2
-  seeds: [42]
+  seeds: [42, 101, 202]
 
 benchmark:
   dataset: tau2
@@ -34,6 +34,7 @@ pgbn:
   phase2:
     tau_sup: 0.70
     tau_low: 0.28
+    gamma_min: 0.66
     num_permutations: 2
     top_k_initial: 6
     top_k_expanded: 12
@@ -57,11 +58,11 @@ pgbn:
     early_stop_narrow_acc: 0.90
     early_stop_pos_acc: 0.90
     early_stop_anchor_kl: 0.05
-    drift_restore_kl_threshold: 0.04
+    drift_restore_kl_threshold: 0.05
     residual_focus_threshold: 0.15
   phase5:
     min_smoke_narrow_acc: 0.75
-    min_smoke_pos_acc: 0.80
-    max_smoke_anchor_kl: 0.25
-    max_cumulative_coverage: 0.30
+    min_smoke_pos_acc: 0.90
+    max_smoke_anchor_kl: 0.08
+    max_cumulative_coverage: 0.25
     max_cumulative_anchor_kl: 0.35

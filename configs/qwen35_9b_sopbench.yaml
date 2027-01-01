@@ -1,17 +1,17 @@
-# MN-PGBN on SOP-Bench (Amazon Science, KDD 2026, 7 Industrial SOP Domains)
+# MN-PGBN on SOP-Bench (Full-Scale Protocol across 7 Industrial SOP Domains — Table A.1 & Table A.2)
 experiment:
   name: qwen35_9b_sopbench
   output_dir: outputs/qwen35_9b_sopbench
-  seeds: [42]
+  seeds: [42, 101, 202]
 
 benchmark:
   dataset: sopbench
   data_root: data/raw/SOP-Bench/src/amazon_sop_bench/benchmarks/data
   domains: [email_intent, content_flagging, traffic_spoofing_detection, customer_service, dangerous_goods, video_classification, warehouse_package_inspection]
   target_withdraw_source: SOP_00
-  max_train_per_family: 14
-  max_eval_per_family: 10
-  d0_prior_examples: 64
+  max_train_per_family: 9999
+  max_eval_per_family: 9999
+  d0_prior_examples: 128
 
 model:
   backend: hf_lora
@@ -36,6 +36,7 @@ pgbn:
   phase2:
     tau_sup: 0.70
     tau_low: 0.28
+    gamma_min: 0.66
     num_permutations: 2
     top_k_initial: 6
     top_k_expanded: 12
@@ -51,7 +52,7 @@ pgbn:
     lambda_adj: 1.5
     lambda_bg: 1.8
     batch_size: 4
-    max_steps: 28
+    max_steps: 42
     anchor_pool_size: 32
     val_anchor_sample_size: 16
     max_val_pairs: 20
@@ -59,11 +60,11 @@ pgbn:
     early_stop_narrow_acc: 0.90
     early_stop_pos_acc: 0.90
     early_stop_anchor_kl: 0.05
-    drift_restore_kl_threshold: 0.04
+    drift_restore_kl_threshold: 0.05
     residual_focus_threshold: 0.15
   phase5:
     min_smoke_narrow_acc: 0.75
-    min_smoke_pos_acc: 0.80
-    max_smoke_anchor_kl: 0.25
+    min_smoke_pos_acc: 0.90
+    max_smoke_anchor_kl: 0.08
     max_cumulative_coverage: 0.35
     max_cumulative_anchor_kl: 0.35

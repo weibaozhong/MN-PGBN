@@ -22,6 +22,7 @@ from mn_pgbn.schemas import (
 class Phase2Config:
     tau_sup: float = 0.70               # Independent support sufficiency threshold
     tau_low: float = 0.28               # Lost-support upper threshold
+    gamma_min: float = 0.66             # Minimum permutation agreement floor
     num_permutations: int = 2           # Self-consistency passes over evidence ordering
     top_k_initial: int = 6              # Recall-first hybrid retrieval window
     top_k_expanded: int = 12            # Expanded recall window for uncertain band
@@ -168,22 +169,23 @@ def _classify_distribution(
     consistency: float,
     tau_sup: float,
     tau_low: float,
+    gamma_min: float = 0.66,
 ) -> tuple[BranchDecision, str, dict[str, float]]:
     action_space = list(q_dist.keys())
     non_exec = {ACTION_CLARIFY, ACTION_SKIP}
     p_old = q_dist.get(old_action, 0.0)
 
-    if p_old >= tau_sup and consistency >= 0.66:
+    if p_old >= tau_sup and consistency >= gamma_min:
         return BranchDecision.KEEP, old_action, q_dist
 
     alt_exec = [(a, p) for a, p in q_dist.items() if a != old_action and a not in non_exec]
     if alt_exec:
         best_alt, best_alt_p = max(alt_exec, key=lambda kv: kv[1])
-        if p_old < tau_low and best_alt_p >= tau_sup and consistency >= 0.66:
+        if p_old < tau_low and best_alt_p >= tau_sup and consistency >= gamma_min:
             return BranchDecision.REVERT, best_alt, q_dist
 
     max_exec_p = max([p for a, p in q_dist.items() if a not in non_exec], default=0.0)
-    if max_exec_p < tau_low and consistency >= 0.66:
+    if max_exec_p < tau_low and consistency >= gamma_min:
         stop_act = ACTION_CLARIFY if ACTION_CLARIFY in action_space else action_space[-1]
         return BranchDecision.NARROW, stop_act, _make_sharp_dist(stop_act, action_space, conf=0.95)
 
@@ -209,7 +211,7 @@ def _resolve_single_record_teacher(
         engine, rec, evid, config.num_permutations, rng, fast_accept_conf=config.fast_accept_conf
     )
     decision, chosen_act, cf_dist = _classify_distribution(
-        q_dist, rec.target_action, consistency, config.tau_sup, config.tau_low
+        q_dist, rec.target_action, consistency, config.tau_sup, config.tau_low, config.gamma_min
     )
     used_expanded = False
 
@@ -226,7 +228,7 @@ def _resolve_single_record_teacher(
             engine, rec, evid, config.num_permutations, rng, fast_accept_conf=config.fast_accept_conf
         )
         decision, chosen_act, cf_dist = _classify_distribution(
-            q_dist2, rec.target_action, consistency2, config.tau_sup, config.tau_low
+            q_dist2, rec.target_action, consistency2, config.tau_sup, config.tau_low, config.gamma_min
         )
         consistency = consistency2
 

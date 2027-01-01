@@ -28,12 +28,12 @@ def load_benchmark_bundle(
             data_root=str(bm_cfg.get("data_root", "data/raw/Mem2ActBench/Mem2ACTBench")),
             num_sources=int(force_num_sources or bm_cfg.get("num_sources", 16)),
             target_withdraw_source=str(bm_cfg.get("target_withdraw_source", "MEM_00")),
-            max_exclusive=int(bm_cfg.get("max_exclusive", 16)),
-            max_redundant=int(bm_cfg.get("max_redundant", 16)),
-            max_complementary=int(bm_cfg.get("max_complementary", 12)),
-            max_partial_fallback=int(bm_cfg.get("max_partial_fallback", 10)),
-            max_unaffected=int(bm_cfg.get("max_unaffected", 66)),
-            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 48)),
+            max_exclusive=int(bm_cfg.get("max_exclusive", 25)),
+            max_redundant=int(bm_cfg.get("max_redundant", 25)),
+            max_complementary=int(bm_cfg.get("max_complementary", 25)),
+            max_partial_fallback=int(bm_cfg.get("max_partial_fallback", 24)),
+            max_unaffected=int(bm_cfg.get("max_unaffected", 330)),
+            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 74)),
             train_views_per_qa=int(bm_cfg.get("train_views_per_qa", 2)),
             seed=seed,
         )
@@ -45,7 +45,7 @@ def load_benchmark_bundle(
             data_root=str(bm_cfg.get("data_root", "data/raw/tau2-bench/data/tau2/domains")),
             domains=domains,
             target_withdraw_source=str(bm_cfg.get("target_withdraw_source", "POL_00")),
-            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 48)),
+            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 56)),
             seed=seed,
         )
         return load_tau2_benchmark(cfg, project_root=project_root)
@@ -69,9 +69,9 @@ def load_benchmark_bundle(
             data_root=str(bm_cfg.get("data_root", "data/raw/SOP-Bench/src/amazon_sop_bench/benchmarks/data")),
             domains=domains,
             target_withdraw_source=str(bm_cfg.get("target_withdraw_source", "SOP_00")),
-            max_train_per_family=int(bm_cfg.get("max_train_per_family", 14)),
-            max_eval_per_family=int(bm_cfg.get("max_eval_per_family", 10)),
-            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 64)),
+            max_train_per_family=int(bm_cfg.get("max_train_per_family", 9999)),
+            max_eval_per_family=int(bm_cfg.get("max_eval_per_family", 9999)),
+            d0_prior_examples=int(bm_cfg.get("d0_prior_examples", 128)),
             seed=seed,
         )
         return load_sopbench_benchmark(cfg, project_root=project_root)

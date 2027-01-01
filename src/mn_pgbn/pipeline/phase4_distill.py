@@ -28,7 +28,7 @@ class Phase4Config:
     early_stop_narrow_acc: float = 0.90
     early_stop_pos_acc: float = 0.90
     early_stop_anchor_kl: float = 0.05
-    drift_restore_kl_threshold: float = 0.04
+    drift_restore_kl_threshold: float = 0.05
     residual_focus_threshold: float = 0.15
     seed: int = 42
 

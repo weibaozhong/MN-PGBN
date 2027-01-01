@@ -173,7 +173,7 @@ class Tau2AdapterConfig:
     data_root: str = "data/raw/tau2-bench/data/tau2/domains"
     domains: tuple[str, ...] = ("retail", "airline", "telecom")
     target_withdraw_source: str = "POL_00"
-    d0_prior_examples: int = 48
+    d0_prior_examples: int = 56
     seed: int = 42
 
 

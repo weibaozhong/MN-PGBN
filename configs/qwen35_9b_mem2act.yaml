@@ -1,20 +1,20 @@
-# MN-PGBN on Mem2ActBench (ACL 2026, Cantaloupe-M/Mem2ActBench)
+# MN-PGBN on Mem2ActBench (Full-Scale Protocol — Table A.1 & Table A.2)
 experiment:
   name: qwen35_9b_mem2act
   output_dir: outputs/qwen35_9b_mem2act
-  seeds: [42]
+  seeds: [42, 101, 202]
 
 benchmark:
   dataset: mem2act
   data_root: data/raw/Mem2ActBench/Mem2ACTBench
   num_sources: 16
   target_withdraw_source: MEM_00
-  max_exclusive: 10
-  max_redundant: 10
-  max_complementary: 10
-  max_partial_fallback: 10
-  max_unaffected: 110
-  d0_prior_examples: 80
+  max_exclusive: 25
+  max_redundant: 25
+  max_complementary: 25
+  max_partial_fallback: 24
+  max_unaffected: 330
+  d0_prior_examples: 74
   train_views_per_qa: 2
 
 model:
@@ -40,6 +40,7 @@ pgbn:
   phase2:
     tau_sup: 0.70
     tau_low: 0.28
+    gamma_min: 0.66
     num_permutations: 2
     top_k_initial: 6
     top_k_expanded: 12
@@ -55,7 +56,7 @@ pgbn:
     lambda_adj: 1.5
     lambda_bg: 1.8
     batch_size: 4
-    max_steps: 28
+    max_steps: 64
     anchor_pool_size: 32
     val_anchor_sample_size: 16
     max_val_pairs: 20
@@ -63,11 +64,11 @@ pgbn:
     early_stop_narrow_acc: 0.90
     early_stop_pos_acc: 0.90
     early_stop_anchor_kl: 0.05
-    drift_restore_kl_threshold: 0.04
+    drift_restore_kl_threshold: 0.05
     residual_focus_threshold: 0.15
   phase5:
     min_smoke_narrow_acc: 0.75
-    min_smoke_pos_acc: 0.80
-    max_smoke_anchor_kl: 0.25
+    min_smoke_pos_acc: 0.90
+    max_smoke_anchor_kl: 0.08
     max_cumulative_coverage: 0.25
     max_cumulative_anchor_kl: 0.35

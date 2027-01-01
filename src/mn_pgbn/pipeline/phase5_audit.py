@@ -10,9 +10,9 @@ from mn_pgbn.schemas import ComputeAccounting, DriftLedgerEntry
 @dataclass
 class Phase5Config:
     min_smoke_narrow_acc: float = 0.75
-    min_smoke_pos_acc: float = 0.80
-    max_smoke_anchor_kl: float = 0.25
-    max_cumulative_coverage: float = 0.30    # Trigger clean re-consolidation when >30% records edited
+    min_smoke_pos_acc: float = 0.90
+    max_smoke_anchor_kl: float = 0.08
+    max_cumulative_coverage: float = 0.25    # Trigger clean re-consolidation when >25% records edited
     max_cumulative_anchor_kl: float = 0.35   # Trigger clean re-consolidation when cumulative KL exceeds cap
     allow_conservative_retry: bool = True
 
