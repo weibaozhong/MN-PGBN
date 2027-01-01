@@ -11,7 +11,6 @@ This directory archives the multi-run evaluation logs for the comparative experi
 | `deepseek_r1_8b_main_comparison_3seeds.json` | Table C.2 | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` | 3 × 3 | `Pre-Withdrawal`, `NPO + Retain`, `RMU`, `SimNPO + Retain`, `ATWU`, `GraphSU`, `CSD`, `PlugMem`, `MN-PGBN`, `Gold Retrain` |
 | `qwen35_4b_main_comparison_3seeds.json` | Table C.3 | `Qwen/Qwen3.5-4B` | 3 × 3 | `Pre-Withdrawal`, `NPO + Retain`, `RMU`, `SimNPO + Retain`, `ATWU`, `GraphSU`, `CSD`, `PlugMem`, `MN-PGBN`, `Gold Retrain` |
 | `phi4_mini_main_comparison_3seeds.json` | Table C.4 | `microsoft/Phi-4-mini-instruct` | 3 × 3 | `Pre-Withdrawal`, `NPO + Retain`, `RMU`, `SimNPO + Retain`, `ATWU`, `GraphSU`, `CSD`, `PlugMem`, `MN-PGBN`, `Gold Retrain` |
-| `qwen35_9b_fair_supervision_comparison_3seeds.json` | Table 3 & Table D.1 | `Qwen/Qwen3.5-9B` | 3 × 3 | Fair-supervision comparative controls (`CSD`, `CF-Filtered CSD`, `CF-Relabeled CSD`, `CF + Paired KL`, `MN-PGBN`, `Std. / Contracted Gold Retrain`) |
 
 ## 3-Benchmark Macro Summary Across Five Backbones (Mean ± SD)
 
