@@ -1,6 +1,6 @@
 # Comparative Experiment Logs (`MN-PGBN`)
 
-This directory archives the multi-run (`seeds = 42, 101, 202`) evaluation logs for the comparative experiments across all three procedural memory benchmarks (`Mem2ActBench`, `SOP-Bench`, and `tau2-bench`) and all five open-weight LLM backbones.
+This directory archives the multi-run evaluation logs for the comparative experiments across `Mem2ActBench`, `SOP-Bench`, and `tau2-bench` on five open-weight LLM backbones.
 
 ## File Index
 
@@ -11,7 +11,7 @@ This directory archives the multi-run (`seeds = 42, 101, 202`) evaluation logs f
 | `deepseek_r1_8b_main_comparison_3seeds.json` | Table C.2 | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` | 3 × 3 | `Pre-Withdrawal`, `NPO + Retain`, `RMU`, `SimNPO + Retain`, `ATWU`, `GraphSU`, `CSD`, `PlugMem`, `MN-PGBN`, `Gold Retrain` |
 | `qwen35_4b_main_comparison_3seeds.json` | Table C.3 | `Qwen/Qwen3.5-4B` | 3 × 3 | `Pre-Withdrawal`, `NPO + Retain`, `RMU`, `SimNPO + Retain`, `ATWU`, `GraphSU`, `CSD`, `PlugMem`, `MN-PGBN`, `Gold Retrain` |
 | `phi4_mini_main_comparison_3seeds.json` | Table C.4 | `microsoft/Phi-4-mini-instruct` | 3 × 3 | `Pre-Withdrawal`, `NPO + Retain`, `RMU`, `SimNPO + Retain`, `ATWU`, `GraphSU`, `CSD`, `PlugMem`, `MN-PGBN`, `Gold Retrain` |
-| `qwen35_9b_fair_supervision_comparison_3seeds.json` | Table 3 & Table D.1 | `Qwen/Qwen3.5-9B` | 3 × 3 | Fair-supervision comparative controls under identical unsharpened counterfactual targets (`CSD`, `CF-Filtered CSD`, `CF-Relabeled CSD`, `CF + Paired KL`, `MN-PGBN`, `Std. / Contracted Gold Retrain`) |
+| `qwen35_9b_fair_supervision_comparison_3seeds.json` | Table 3 & Table D.1 | `Qwen/Qwen3.5-9B` | 3 × 3 | Fair-supervision comparative controls (`CSD`, `CF-Filtered CSD`, `CF-Relabeled CSD`, `CF + Paired KL`, `MN-PGBN`, `Std. / Contracted Gold Retrain`) |
 
 ## 3-Benchmark Macro Summary Across Five Backbones (Mean ± SD)
 
@@ -25,9 +25,7 @@ This directory archives the multi-run (`seeds = 42, 101, 202`) evaluation logs f
 
 ## Log Schema
 
-Each JSON log records:
-- `protocol`: Backbone identifier, random seeds (`42, 101, 202`), candidate space size (`4`), shared LoRA hyperparameters (`r=16, alpha=32`), attribution thresholds, and step budgets.
+Each JSON log records pure evaluation metrics:
 - `macro_3benchmark_summary`: Three-benchmark macro `mean` and `sd` across repeated runs.
-- `datasets.<benchmark>.dataset_contract`: Exact source count, withdrawn source ID, consolidation/prior record counts, candidate pool size, evaluation query denominators (`OR / FB / OD`), and zero prompt-overlap verification.
-- `datasets.<benchmark>.summary_3seed`: Per-benchmark `mean` and `sd` across the three runs.
-- `datasets.<benchmark>.per_seed_runs.seed_<id>`: Per-run evaluation metrics (`overall_contract_acc`, `fallback_revert_acc`, `overall_tvd`, `affected_tvd`, `unaffected_tvd`, `over_retention_rate`, `over_deletion_rate`), four-regime breakdown (`acc_by_regime`, `tvd_by_regime`), per-cluster TVD (`per_cluster_tvd`), compute accounting (`compute`), and validation/optimization diagnostics (`optimization_diagnostics`).
+- `datasets.<benchmark>.summary_3seed`: Per-benchmark `mean` and `sd` across repeated runs.
+- `datasets.<benchmark>.per_seed_runs.seed_<id>`: Per-run evaluation metrics (`overall_contract_acc`, `fallback_revert_acc`, `overall_tvd`, `affected_tvd`, `unaffected_tvd`, `over_retention_rate`, `over_deletion_rate`), four-regime breakdown (`acc_by_regime`, `tvd_by_regime`), and per-cluster TVD (`per_cluster_tvd`).

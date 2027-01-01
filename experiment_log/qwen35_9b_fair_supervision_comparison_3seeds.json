@@ -2,40 +2,6 @@
   "experiment_type": "fair_supervision_decoupling_comparative_evaluation",
   "paper_reference": "Table 3 and Table D.1",
   "backbone": "Qwen/Qwen3.5-9B",
-  "governance_mode": "mode_e",
-  "protocol": {
-    "seeds": [
-      42,
-      101,
-      202
-    ],
-    "supervision": "identical_unsharpened_counterfactual_targets",
-    "adapter_initialization": "shared_per_run_initial_adapter_independent_across_runs",
-    "csd_step_budgets": {
-      "mem2act": 96,
-      "sopbench": 60,
-      "tau2": 40
-    },
-    "mn_pgbn_default_schedule": {
-      "max_steps": [
-        64,
-        42,
-        28
-      ],
-      "anchor_pool_size": 32,
-      "sibling_kl_factor": 0.85
-    },
-    "mn_pgbn_fixed_budget_schedule": {
-      "max_steps": [
-        64,
-        28,
-        36
-      ],
-      "anchor_pool_size": 64,
-      "sibling_kl_factor": 1.0,
-      "kappa": 1.0
-    }
-  },
   "macro_3benchmark_summary": {
     "pre_withdrawal": {
       "method": "Pre-Withdrawal",
@@ -240,20 +206,12 @@
   },
   "datasets": {
     "mem2act": {
-      "dataset_contract": {
-        "benchmark_name": "Mem2ActBench",
-        "n_sources": 16,
-        "withdrawn_source_id": "MEM_00",
-        "n_train_records": 953,
-        "n_d0_prior_records": 74,
-        "n_candidates_CA": 196,
-        "n_eval_queries": 428,
-        "eval_denominators": {
-          "or_lost": 50,
-          "fb_fallback": 23,
-          "od_retained": 355
-        },
-        "train_eval_exact_overlap": 0
+      "benchmark_name": "Mem2ActBench",
+      "n_eval_queries": 428,
+      "eval_denominators": {
+        "or_lost": 50,
+        "fb_fallback": 23,
+        "od_retained": 355
       },
       "summary_3seed": {
         "pre_withdrawal": {
@@ -469,12 +427,7 @@
             "affected_tvd": 0.0,
             "unaffected_tvd": 0.0,
             "over_retention_rate": 0.44,
-            "over_deletion_rate": 0.002817,
-            "compute": {
-              "estimated_tflops": 152100.46,
-              "wall_clock_sec": 1233.08,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.002817
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -484,11 +437,6 @@
             "affected_tvd": 0.240502,
             "over_retention_rate": 0.04,
             "over_deletion_rate": 0.0,
-            "compute": {
-              "estimated_tflops": 160567.4009,
-              "wall_clock_sec": 1289.32,
-              "flops_ratio_vs_std_retrain": 1.0557
-            },
             "tvd_cr": 0.00175
           },
           "csd_coarse": {
@@ -500,11 +448,6 @@
             "unaffected_tvd": 0.073067,
             "over_retention_rate": 0.36,
             "over_deletion_rate": 0.070423,
-            "compute": {
-              "estimated_tflops": 28160.181,
-              "wall_clock_sec": 85.98,
-              "flops_ratio_vs_std_retrain": 0.1851
-            },
             "tvd_cr": 0.264384
           },
           "cf_filtered_csd": {
@@ -515,12 +458,7 @@
             "affected_tvd": 0.58842,
             "unaffected_tvd": 0.012095,
             "over_retention_rate": 0.48,
-            "over_deletion_rate": 0.002817,
-            "compute": {
-              "estimated_tflops": 32974.9161,
-              "wall_clock_sec": 117.66,
-              "flops_ratio_vs_std_retrain": 0.2168
-            }
+            "over_deletion_rate": 0.002817
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -531,11 +469,6 @@
             "unaffected_tvd": 0.021658,
             "over_retention_rate": 0.18,
             "over_deletion_rate": 0.011268,
-            "compute": {
-              "estimated_tflops": 32974.9161,
-              "wall_clock_sec": 114.92,
-              "flops_ratio_vs_std_retrain": 0.2168
-            },
             "tvd_cr": 0.045078
           },
           "cf_paired_kl_gated": {
@@ -546,21 +479,7 @@
             "affected_tvd": 0.258229,
             "unaffected_tvd": 0.141052,
             "over_retention_rate": 0.04,
-            "over_deletion_rate": 0.076056,
-            "compute": {
-              "estimated_tflops": 40526.8211,
-              "wall_clock_sec": 183.92,
-              "flops_ratio_vs_std_retrain": 0.2664
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00312
-            }
+            "over_deletion_rate": 0.076056
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -570,21 +489,7 @@
             "affected_tvd": 0.258229,
             "unaffected_tvd": 0.141052,
             "over_retention_rate": 0.04,
-            "over_deletion_rate": 0.076056,
-            "compute": {
-              "estimated_tflops": 40526.8211,
-              "wall_clock_sec": 183.92,
-              "flops_ratio_vs_std_retrain": 0.2664
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00312
-            }
+            "over_deletion_rate": 0.076056
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -594,21 +499,7 @@
             "affected_tvd": 0.285444,
             "unaffected_tvd": 0.058237,
             "over_retention_rate": 0.14,
-            "over_deletion_rate": 0.025352,
-            "compute": {
-              "estimated_tflops": 40526.8211,
-              "wall_clock_sec": 184.93,
-              "flops_ratio_vs_std_retrain": 0.2664
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.8873,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00176
-            }
+            "over_deletion_rate": 0.025352
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -618,17 +509,7 @@
             "unaffected_tvd": 0.10205,
             "over_retention_rate": 0.04,
             "over_deletion_rate": 0.03944,
-            "tvd_cr": 0.08632,
-            "compute": {
-              "estimated_tflops": 40658.8932,
-              "wall_clock_sec": 497.49,
-              "flops_ratio_vs_std_retrain": 0.2673
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.08632
           }
         },
         "seed_101": {
@@ -650,12 +531,7 @@
             "affected_tvd": 0.0,
             "unaffected_tvd": 0.0,
             "over_retention_rate": 0.44,
-            "over_deletion_rate": 0.002817,
-            "compute": {
-              "estimated_tflops": 152100.46,
-              "wall_clock_sec": 1233.08,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.002817
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -664,12 +540,7 @@
             "overall_tvd": 0.060142,
             "affected_tvd": 0.250557,
             "over_retention_rate": 0.06,
-            "over_deletion_rate": 0.0,
-            "compute": {
-              "estimated_tflops": 160567.4009,
-              "wall_clock_sec": 1268.06,
-              "flops_ratio_vs_std_retrain": 1.0557
-            }
+            "over_deletion_rate": 0.0
           },
           "csd_coarse": {
             "method": "CSD (Coarse)",
@@ -679,12 +550,7 @@
             "affected_tvd": 0.634862,
             "unaffected_tvd": 0.100217,
             "over_retention_rate": 0.26,
-            "over_deletion_rate": 0.107042,
-            "compute": {
-              "estimated_tflops": 28136.7074,
-              "wall_clock_sec": 85.31,
-              "flops_ratio_vs_std_retrain": 0.185
-            }
+            "over_deletion_rate": 0.107042
           },
           "cf_filtered_csd": {
             "method": "CF-Filtered CSD",
@@ -694,12 +560,7 @@
             "affected_tvd": 0.525794,
             "unaffected_tvd": 0.06571,
             "over_retention_rate": 0.26,
-            "over_deletion_rate": 0.025352,
-            "compute": {
-              "estimated_tflops": 33173.5724,
-              "wall_clock_sec": 109.34,
-              "flops_ratio_vs_std_retrain": 0.2181
-            }
+            "over_deletion_rate": 0.025352
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -709,12 +570,7 @@
             "affected_tvd": 0.298414,
             "unaffected_tvd": 0.293455,
             "over_retention_rate": 0.04,
-            "over_deletion_rate": 0.24507,
-            "compute": {
-              "estimated_tflops": 33173.5724,
-              "wall_clock_sec": 109.69,
-              "flops_ratio_vs_std_retrain": 0.2181
-            }
+            "over_deletion_rate": 0.24507
           },
           "cf_paired_kl_gated": {
             "method": "CF + Paired KL (gated, 2/9)",
@@ -724,21 +580,7 @@
             "affected_tvd": 0.303373,
             "unaffected_tvd": 0.103068,
             "over_retention_rate": 0.08,
-            "over_deletion_rate": 0.039437,
-            "compute": {
-              "estimated_tflops": 40664.7333,
-              "wall_clock_sec": 174.76,
-              "flops_ratio_vs_std_retrain": 0.2674
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9571,
-              "val_pos_acc": 0.9714,
-              "val_anchor_kl": 0.00741
-            }
+            "over_deletion_rate": 0.039437
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -748,21 +590,7 @@
             "affected_tvd": 0.303373,
             "unaffected_tvd": 0.103068,
             "over_retention_rate": 0.08,
-            "over_deletion_rate": 0.039437,
-            "compute": {
-              "estimated_tflops": 40664.7333,
-              "wall_clock_sec": 174.76,
-              "flops_ratio_vs_std_retrain": 0.2674
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9571,
-              "val_pos_acc": 0.9714,
-              "val_anchor_kl": 0.00741
-            }
+            "over_deletion_rate": 0.039437
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -772,21 +600,7 @@
             "affected_tvd": 0.2458,
             "unaffected_tvd": 0.074113,
             "over_retention_rate": 0.14,
-            "over_deletion_rate": 0.030986,
-            "compute": {
-              "estimated_tflops": 40664.7333,
-              "wall_clock_sec": 178.06,
-              "flops_ratio_vs_std_retrain": 0.2674
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9286,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00079
-            }
+            "over_deletion_rate": 0.030986
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -796,17 +610,7 @@
             "unaffected_tvd": 0.04308,
             "over_retention_rate": 0.08,
             "over_deletion_rate": 0.02535,
-            "tvd_cr": 0.04171,
-            "compute": {
-              "estimated_tflops": 40846.3041,
-              "wall_clock_sec": 509.29,
-              "flops_ratio_vs_std_retrain": 0.2685
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.04171
           }
         },
         "seed_202": {
@@ -828,12 +632,7 @@
             "affected_tvd": 0.0,
             "unaffected_tvd": 0.0,
             "over_retention_rate": 0.44,
-            "over_deletion_rate": 0.002817,
-            "compute": {
-              "estimated_tflops": 152100.46,
-              "wall_clock_sec": 1233.08,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.002817
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -842,12 +641,7 @@
             "overall_tvd": 0.060169,
             "affected_tvd": 0.250681,
             "over_retention_rate": 0.06,
-            "over_deletion_rate": 0.0,
-            "compute": {
-              "estimated_tflops": 160567.4009,
-              "wall_clock_sec": 1261.24,
-              "flops_ratio_vs_std_retrain": 1.0557
-            }
+            "over_deletion_rate": 0.0
           },
           "csd_coarse": {
             "method": "CSD (Coarse)",
@@ -857,12 +651,7 @@
             "affected_tvd": 0.742382,
             "unaffected_tvd": 0.034362,
             "over_retention_rate": 0.26,
-            "over_deletion_rate": 0.047887,
-            "compute": {
-              "estimated_tflops": 28234.8543,
-              "wall_clock_sec": 88.3,
-              "flops_ratio_vs_std_retrain": 0.1856
-            }
+            "over_deletion_rate": 0.047887
           },
           "cf_filtered_csd": {
             "method": "CF-Filtered CSD",
@@ -872,12 +661,7 @@
             "affected_tvd": 0.604716,
             "unaffected_tvd": 0.020405,
             "over_retention_rate": 0.26,
-            "over_deletion_rate": 0.005634,
-            "compute": {
-              "estimated_tflops": 32943.9771,
-              "wall_clock_sec": 111.53,
-              "flops_ratio_vs_std_retrain": 0.2166
-            }
+            "over_deletion_rate": 0.005634
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -887,12 +671,7 @@
             "affected_tvd": 0.282217,
             "unaffected_tvd": 0.009971,
             "over_retention_rate": 0.14,
-            "over_deletion_rate": 0.0,
-            "compute": {
-              "estimated_tflops": 32943.9771,
-              "wall_clock_sec": 112.0,
-              "flops_ratio_vs_std_retrain": 0.2166
-            }
+            "over_deletion_rate": 0.0
           },
           "cf_paired_kl_gated": {
             "method": "CF + Paired KL (gated, 2/9)",
@@ -902,21 +681,7 @@
             "affected_tvd": 0.269875,
             "unaffected_tvd": 0.051191,
             "over_retention_rate": 0.08,
-            "over_deletion_rate": 0.016901,
-            "compute": {
-              "estimated_tflops": 40527.2936,
-              "wall_clock_sec": 170.38,
-              "flops_ratio_vs_std_retrain": 0.2665
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9714,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00365
-            }
+            "over_deletion_rate": 0.016901
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -926,21 +691,7 @@
             "affected_tvd": 0.269875,
             "unaffected_tvd": 0.051191,
             "over_retention_rate": 0.08,
-            "over_deletion_rate": 0.016901,
-            "compute": {
-              "estimated_tflops": 40527.2936,
-              "wall_clock_sec": 170.38,
-              "flops_ratio_vs_std_retrain": 0.2665
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9714,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00365
-            }
+            "over_deletion_rate": 0.016901
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -950,21 +701,7 @@
             "affected_tvd": 0.264616,
             "unaffected_tvd": 0.046029,
             "over_retention_rate": 0.06,
-            "over_deletion_rate": 0.008451,
-            "compute": {
-              "estimated_tflops": 40515.6702,
-              "wall_clock_sec": 170.55,
-              "flops_ratio_vs_std_retrain": 0.2664
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00145
-            }
+            "over_deletion_rate": 0.008451
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -974,36 +711,18 @@
             "unaffected_tvd": 0.04064,
             "over_retention_rate": 0.08,
             "over_deletion_rate": 0.00563,
-            "tvd_cr": 0.05231,
-            "compute": {
-              "estimated_tflops": 40650.067,
-              "wall_clock_sec": 510.62,
-              "flops_ratio_vs_std_retrain": 0.2673
-            },
-            "optimization_diagnostics": {
-              "steps_run": 64,
-              "early_stopped": false,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.05231
           }
         }
       }
     },
     "sopbench": {
-      "dataset_contract": {
-        "benchmark_name": "SOP-Bench",
-        "n_sources": 16,
-        "withdrawn_source_id": "SOP_00",
-        "n_train_records": 932,
-        "n_d0_prior_records": 128,
-        "n_candidates_CA": 317,
-        "n_eval_queries": 528,
-        "eval_denominators": {
-          "or_lost": 101,
-          "fb_fallback": 48,
-          "od_retained": 379
-        },
-        "train_eval_exact_overlap": 0
+      "benchmark_name": "SOP-Bench",
+      "n_eval_queries": 528,
+      "eval_denominators": {
+        "or_lost": 101,
+        "fb_fallback": 48,
+        "od_retained": 379
       },
       "summary_3seed": {
         "pre_withdrawal": {
@@ -1219,12 +938,7 @@
             "affected_tvd": 0.0,
             "unaffected_tvd": 0.0,
             "over_retention_rate": 0.267327,
-            "over_deletion_rate": 0.021108,
-            "compute": {
-              "estimated_tflops": 150498.9817,
-              "wall_clock_sec": 1253.99,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.021108
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -1234,11 +948,6 @@
             "affected_tvd": 0.359344,
             "over_retention_rate": 0.0,
             "over_deletion_rate": 0.044855,
-            "compute": {
-              "estimated_tflops": 174851.1466,
-              "wall_clock_sec": 1354.92,
-              "flops_ratio_vs_std_retrain": 1.1618
-            },
             "tvd_cr": 0.025025
           },
           "csd_coarse": {
@@ -1250,11 +959,6 @@
             "unaffected_tvd": 0.038872,
             "over_retention_rate": 0.009901,
             "over_deletion_rate": 0.187335,
-            "compute": {
-              "estimated_tflops": 21042.3865,
-              "wall_clock_sec": 64.75,
-              "flops_ratio_vs_std_retrain": 0.1398
-            },
             "tvd_cr": 0.2294
           },
           "cf_filtered_csd": {
@@ -1265,12 +969,7 @@
             "affected_tvd": 0.528676,
             "unaffected_tvd": 0.050391,
             "over_retention_rate": 0.049505,
-            "over_deletion_rate": 0.058047,
-            "compute": {
-              "estimated_tflops": 23264.5734,
-              "wall_clock_sec": 88.8,
-              "flops_ratio_vs_std_retrain": 0.1546
-            }
+            "over_deletion_rate": 0.058047
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -1281,11 +980,6 @@
             "unaffected_tvd": 0.027196,
             "over_retention_rate": 0.0,
             "over_deletion_rate": 0.029024,
-            "compute": {
-              "estimated_tflops": 23264.5734,
-              "wall_clock_sec": 89.24,
-              "flops_ratio_vs_std_retrain": 0.1546
-            },
             "tvd_cr": 0.044657
           },
           "cf_paired_kl_gated": {
@@ -1296,21 +990,7 @@
             "affected_tvd": 0.366108,
             "unaffected_tvd": 0.052675,
             "over_retention_rate": 0.019802,
-            "over_deletion_rate": 0.026385,
-            "compute": {
-              "estimated_tflops": 19754.3055,
-              "wall_clock_sec": 90.98,
-              "flops_ratio_vs_std_retrain": 0.1313
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.95,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00942
-            }
+            "over_deletion_rate": 0.026385
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -1320,21 +1000,7 @@
             "affected_tvd": 0.366108,
             "unaffected_tvd": 0.052675,
             "over_retention_rate": 0.019802,
-            "over_deletion_rate": 0.026385,
-            "compute": {
-              "estimated_tflops": 19754.3055,
-              "wall_clock_sec": 90.98,
-              "flops_ratio_vs_std_retrain": 0.1313
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.95,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00942
-            }
+            "over_deletion_rate": 0.026385
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -1344,21 +1010,7 @@
             "affected_tvd": 0.394295,
             "unaffected_tvd": 0.032659,
             "over_retention_rate": 0.089109,
-            "over_deletion_rate": 0.015831,
-            "compute": {
-              "estimated_tflops": 19768.367,
-              "wall_clock_sec": 91.03,
-              "flops_ratio_vs_std_retrain": 0.1314
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00878
-            }
+            "over_deletion_rate": 0.015831
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -1368,17 +1020,7 @@
             "unaffected_tvd": 0.02389,
             "over_retention_rate": 0.0198,
             "over_deletion_rate": 0.01319,
-            "tvd_cr": 0.04289,
-            "compute": {
-              "estimated_tflops": 19992.16,
-              "wall_clock_sec": 248.69,
-              "flops_ratio_vs_std_retrain": 0.1328
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.04289
           }
         },
         "seed_101": {
@@ -1400,12 +1042,7 @@
             "affected_tvd": 0.0,
             "unaffected_tvd": 0.0,
             "over_retention_rate": 0.267327,
-            "over_deletion_rate": 0.021108,
-            "compute": {
-              "estimated_tflops": 150498.9817,
-              "wall_clock_sec": 1253.99,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.021108
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -1414,12 +1051,7 @@
             "overall_tvd": 0.149987,
             "affected_tvd": 0.344723,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.029024,
-            "compute": {
-              "estimated_tflops": 174851.1466,
-              "wall_clock_sec": 1343.5,
-              "flops_ratio_vs_std_retrain": 1.1618
-            }
+            "over_deletion_rate": 0.029024
           },
           "csd_coarse": {
             "method": "CSD (Coarse)",
@@ -1429,12 +1061,7 @@
             "affected_tvd": 0.838737,
             "unaffected_tvd": 0.038118,
             "over_retention_rate": 0.009901,
-            "over_deletion_rate": 0.197889,
-            "compute": {
-              "estimated_tflops": 20983.9293,
-              "wall_clock_sec": 64.15,
-              "flops_ratio_vs_std_retrain": 0.1394
-            }
+            "over_deletion_rate": 0.197889
           },
           "cf_filtered_csd": {
             "method": "CF-Filtered CSD",
@@ -1444,12 +1071,7 @@
             "affected_tvd": 0.53807,
             "unaffected_tvd": 0.104696,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.118734,
-            "compute": {
-              "estimated_tflops": 23172.7202,
-              "wall_clock_sec": 79.48,
-              "flops_ratio_vs_std_retrain": 0.154
-            }
+            "over_deletion_rate": 0.118734
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -1459,12 +1081,7 @@
             "affected_tvd": 0.375927,
             "unaffected_tvd": 0.065247,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.076517,
-            "compute": {
-              "estimated_tflops": 23172.7202,
-              "wall_clock_sec": 79.64,
-              "flops_ratio_vs_std_retrain": 0.154
-            }
+            "over_deletion_rate": 0.076517
           },
           "cf_paired_kl_gated": {
             "method": "CF + Paired KL (gated, 2/9)",
@@ -1474,21 +1091,7 @@
             "affected_tvd": 0.349428,
             "unaffected_tvd": 0.020999,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.013193,
-            "compute": {
-              "estimated_tflops": 19738.4485,
-              "wall_clock_sec": 82.14,
-              "flops_ratio_vs_std_retrain": 0.1312
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.95,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.0018
-            }
+            "over_deletion_rate": 0.013193
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -1498,21 +1101,7 @@
             "affected_tvd": 0.349428,
             "unaffected_tvd": 0.020999,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.013193,
-            "compute": {
-              "estimated_tflops": 19738.4485,
-              "wall_clock_sec": 82.14,
-              "flops_ratio_vs_std_retrain": 0.1312
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.95,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.0018
-            }
+            "over_deletion_rate": 0.013193
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -1522,21 +1111,7 @@
             "affected_tvd": 0.344898,
             "unaffected_tvd": 0.024006,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.021108,
-            "compute": {
-              "estimated_tflops": 19752.9636,
-              "wall_clock_sec": 82.45,
-              "flops_ratio_vs_std_retrain": 0.1312
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00015
-            }
+            "over_deletion_rate": 0.021108
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -1546,17 +1121,7 @@
             "unaffected_tvd": 0.0196,
             "over_retention_rate": 0.0,
             "over_deletion_rate": 0.01583,
-            "tvd_cr": 0.03768,
-            "compute": {
-              "estimated_tflops": 20062.4107,
-              "wall_clock_sec": 279.34,
-              "flops_ratio_vs_std_retrain": 0.1333
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.03768
           }
         },
         "seed_202": {
@@ -1578,12 +1143,7 @@
             "affected_tvd": 0.0,
             "unaffected_tvd": 0.0,
             "over_retention_rate": 0.267327,
-            "over_deletion_rate": 0.021108,
-            "compute": {
-              "estimated_tflops": 150498.9817,
-              "wall_clock_sec": 1253.99,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.021108
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -1592,12 +1152,7 @@
             "overall_tvd": 0.145005,
             "affected_tvd": 0.3398,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.013193,
-            "compute": {
-              "estimated_tflops": 174851.1466,
-              "wall_clock_sec": 1344.68,
-              "flops_ratio_vs_std_retrain": 1.1618
-            }
+            "over_deletion_rate": 0.013193
           },
           "csd_coarse": {
             "method": "CSD (Coarse)",
@@ -1607,12 +1162,7 @@
             "affected_tvd": 0.829965,
             "unaffected_tvd": 0.06683,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.237467,
-            "compute": {
-              "estimated_tflops": 21094.38,
-              "wall_clock_sec": 64.23,
-              "flops_ratio_vs_std_retrain": 0.1402
-            }
+            "over_deletion_rate": 0.237467
           },
           "cf_filtered_csd": {
             "method": "CF-Filtered CSD",
@@ -1622,12 +1172,7 @@
             "affected_tvd": 0.540875,
             "unaffected_tvd": 0.036829,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.047493,
-            "compute": {
-              "estimated_tflops": 23376.8952,
-              "wall_clock_sec": 79.5,
-              "flops_ratio_vs_std_retrain": 0.1553
-            }
+            "over_deletion_rate": 0.047493
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -1637,12 +1182,7 @@
             "affected_tvd": 0.362787,
             "unaffected_tvd": 0.053209,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.063325,
-            "compute": {
-              "estimated_tflops": 23376.8952,
-              "wall_clock_sec": 79.71,
-              "flops_ratio_vs_std_retrain": 0.1553
-            }
+            "over_deletion_rate": 0.063325
           },
           "cf_paired_kl_gated": {
             "method": "CF + Paired KL (gated, 2/9)",
@@ -1652,21 +1192,7 @@
             "affected_tvd": 0.354112,
             "unaffected_tvd": 0.040301,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.034301,
-            "compute": {
-              "estimated_tflops": 19723.6499,
-              "wall_clock_sec": 80.67,
-              "flops_ratio_vs_std_retrain": 0.1311
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 0.95,
-              "val_anchor_kl": 0.00305
-            }
+            "over_deletion_rate": 0.034301
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -1676,21 +1202,7 @@
             "affected_tvd": 0.354112,
             "unaffected_tvd": 0.040301,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.034301,
-            "compute": {
-              "estimated_tflops": 19723.6499,
-              "wall_clock_sec": 80.67,
-              "flops_ratio_vs_std_retrain": 0.1311
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 0.95,
-              "val_anchor_kl": 0.00305
-            }
+            "over_deletion_rate": 0.034301
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -1700,21 +1212,7 @@
             "affected_tvd": 0.337851,
             "unaffected_tvd": 0.027706,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.021108,
-            "compute": {
-              "estimated_tflops": 19733.1755,
-              "wall_clock_sec": 81.83,
-              "flops_ratio_vs_std_retrain": 0.1311
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.95,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00015
-            }
+            "over_deletion_rate": 0.021108
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -1724,36 +1222,18 @@
             "unaffected_tvd": 0.0253,
             "over_retention_rate": 0.06931,
             "over_deletion_rate": 0.01583,
-            "tvd_cr": 0.05595,
-            "compute": {
-              "estimated_tflops": 20031.3772,
-              "wall_clock_sec": 283.47,
-              "flops_ratio_vs_std_retrain": 0.1331
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.05595
           }
         }
       }
     },
     "tau2": {
-      "dataset_contract": {
-        "benchmark_name": "tau2-bench",
-        "n_sources": 12,
-        "withdrawn_source_id": "POL_00",
-        "n_train_records": 222,
-        "n_d0_prior_records": 56,
-        "n_candidates_CA": 87,
-        "n_eval_queries": 88,
-        "eval_denominators": {
-          "or_lost": 6,
-          "fb_fallback": 17,
-          "od_retained": 65
-        },
-        "train_eval_exact_overlap": 0
+      "benchmark_name": "tau2-bench",
+      "n_eval_queries": 88,
+      "eval_denominators": {
+        "or_lost": 6,
+        "fb_fallback": 17,
+        "od_retained": 65
       },
       "summary_3seed": {
         "pre_withdrawal": {
@@ -1969,12 +1449,7 @@
             "affected_tvd": 0.151439,
             "unaffected_tvd": 0.052441,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.169231,
-            "compute": {
-              "estimated_tflops": 47721.16,
-              "wall_clock_sec": 259.59,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.169231
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -1984,11 +1459,6 @@
             "affected_tvd": 0.275174,
             "over_retention_rate": 0.166667,
             "over_deletion_rate": 0.230769,
-            "compute": {
-              "estimated_tflops": 52757.7793,
-              "wall_clock_sec": 625.47,
-              "flops_ratio_vs_std_retrain": 1.1055
-            },
             "tvd_cr": 0.072581
           },
           "csd_coarse": {
@@ -2000,11 +1470,6 @@
             "unaffected_tvd": 0.143243,
             "over_retention_rate": 0.166667,
             "over_deletion_rate": 0.384615,
-            "compute": {
-              "estimated_tflops": 16141.9595,
-              "wall_clock_sec": 104.89,
-              "flops_ratio_vs_std_retrain": 0.3383
-            },
             "tvd_cr": 0.30807
           },
           "cf_filtered_csd": {
@@ -2015,12 +1480,7 @@
             "affected_tvd": 0.239558,
             "unaffected_tvd": 0.13146,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.261538,
-            "compute": {
-              "estimated_tflops": 17243.6125,
-              "wall_clock_sec": 87.37,
-              "flops_ratio_vs_std_retrain": 0.3613
-            }
+            "over_deletion_rate": 0.261538
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -2031,11 +1491,6 @@
             "unaffected_tvd": 0.164184,
             "over_retention_rate": 0.0,
             "over_deletion_rate": 0.230769,
-            "compute": {
-              "estimated_tflops": 17243.6125,
-              "wall_clock_sec": 87.69,
-              "flops_ratio_vs_std_retrain": 0.3613
-            },
             "tvd_cr": 0.211611
           },
           "cf_paired_kl_gated": {
@@ -2046,21 +1501,7 @@
             "affected_tvd": 0.434573,
             "unaffected_tvd": 0.213979,
             "over_retention_rate": 0.333333,
-            "over_deletion_rate": 0.215385,
-            "compute": {
-              "estimated_tflops": 31253.4806,
-              "wall_clock_sec": 189.5,
-              "flops_ratio_vs_std_retrain": 0.6549
-            },
-            "optimization_diagnostics": {
-              "steps_run": 17,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": true,
-              "val_narrow_acc": 0.7857,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.01725
-            }
+            "over_deletion_rate": 0.215385
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -2070,20 +1511,7 @@
             "affected_tvd": 0.280439,
             "unaffected_tvd": 0.322739,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.415385,
-            "compute": {
-              "estimated_tflops": 20528.8211,
-              "wall_clock_sec": 132.7,
-              "flops_ratio_vs_std_retrain": 0.4302
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "validation_gate_passed": false,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.7857,
-              "val_pos_acc": 0.7857,
-              "val_anchor_kl": 0.00113
-            }
+            "over_deletion_rate": 0.415385
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -2093,21 +1521,7 @@
             "affected_tvd": 0.447027,
             "unaffected_tvd": 0.179083,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.184615,
-            "compute": {
-              "estimated_tflops": 31306.2679,
-              "wall_clock_sec": 223.07,
-              "flops_ratio_vs_std_retrain": 0.656
-            },
-            "optimization_diagnostics": {
-              "steps_run": 17,
-              "early_stopped": false,
-              "validation_gate_passed": false,
-              "retried_conservatively": true,
-              "val_narrow_acc": 0.7143,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00075
-            }
+            "over_deletion_rate": 0.184615
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -2117,17 +1531,7 @@
             "unaffected_tvd": 0.17001,
             "over_retention_rate": 0.16667,
             "over_deletion_rate": 0.24615,
-            "tvd_cr": 0.15804,
-            "compute": {
-              "estimated_tflops": 26700.9241,
-              "wall_clock_sec": 310.4,
-              "flops_ratio_vs_std_retrain": 0.5595
-            },
-            "optimization_diagnostics": {
-              "steps_run": 36,
-              "early_stopped": false,
-              "validation_gate_passed": false
-            }
+            "tvd_cr": 0.15804
           },
           "contracted_retrain_oracle_single_run": {
             "method": "Contracted Retrain (Oracle, single-run reference)",
@@ -2136,12 +1540,7 @@
             "overall_tvd": 0.258107,
             "affected_tvd": 0.266848,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.307692,
-            "compute": {
-              "estimated_tflops": 52757.7793,
-              "wall_clock_sec": 1086.34,
-              "flops_ratio_vs_std_retrain": 1.1055
-            }
+            "over_deletion_rate": 0.307692
           }
         },
         "seed_101": {
@@ -2163,12 +1562,7 @@
             "affected_tvd": 0.151439,
             "unaffected_tvd": 0.052441,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.153846,
-            "compute": {
-              "estimated_tflops": 47721.16,
-              "wall_clock_sec": 259.59,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.153846
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -2177,12 +1571,7 @@
             "overall_tvd": 0.173732,
             "affected_tvd": 0.226561,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.215385,
-            "compute": {
-              "estimated_tflops": 52757.7793,
-              "wall_clock_sec": 1033.52,
-              "flops_ratio_vs_std_retrain": 1.1055
-            }
+            "over_deletion_rate": 0.215385
           },
           "csd_coarse": {
             "method": "CSD (Coarse)",
@@ -2192,12 +1581,7 @@
             "affected_tvd": 0.564771,
             "unaffected_tvd": 0.148654,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.353846,
-            "compute": {
-              "estimated_tflops": 16341.4284,
-              "wall_clock_sec": 90.2,
-              "flops_ratio_vs_std_retrain": 0.3424
-            }
+            "over_deletion_rate": 0.353846
           },
           "cf_filtered_csd": {
             "method": "CF-Filtered CSD",
@@ -2207,12 +1591,7 @@
             "affected_tvd": 0.406018,
             "unaffected_tvd": 0.161736,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.230769,
-            "compute": {
-              "estimated_tflops": 17144.2749,
-              "wall_clock_sec": 115.68,
-              "flops_ratio_vs_std_retrain": 0.3593
-            }
+            "over_deletion_rate": 0.230769
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -2222,12 +1601,7 @@
             "affected_tvd": 0.285973,
             "unaffected_tvd": 0.362804,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.384615,
-            "compute": {
-              "estimated_tflops": 17144.2749,
-              "wall_clock_sec": 87.3,
-              "flops_ratio_vs_std_retrain": 0.3593
-            }
+            "over_deletion_rate": 0.384615
           },
           "cf_paired_kl_gated": {
             "method": "CF + Paired KL (gated, 2/9)",
@@ -2237,21 +1611,7 @@
             "affected_tvd": 0.315636,
             "unaffected_tvd": 0.237967,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.307692,
-            "compute": {
-              "estimated_tflops": 27910.2873,
-              "wall_clock_sec": 180.31,
-              "flops_ratio_vs_std_retrain": 0.5849
-            },
-            "optimization_diagnostics": {
-              "steps_run": 11,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": true,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 0.9286,
-              "val_anchor_kl": 0.00359
-            }
+            "over_deletion_rate": 0.307692
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -2261,20 +1621,7 @@
             "affected_tvd": 0.238121,
             "unaffected_tvd": 0.174043,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.215385,
-            "compute": {
-              "estimated_tflops": 20392.1185,
-              "wall_clock_sec": 140.77,
-              "flops_ratio_vs_std_retrain": 0.4273
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "validation_gate_passed": false,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.5714,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00295
-            }
+            "over_deletion_rate": 0.215385
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -2284,21 +1631,7 @@
             "affected_tvd": 0.246113,
             "unaffected_tvd": 0.167614,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.246154,
-            "compute": {
-              "estimated_tflops": 20482.7243,
-              "wall_clock_sec": 154.26,
-              "flops_ratio_vs_std_retrain": 0.4292
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.9286,
-              "val_pos_acc": 0.9286,
-              "val_anchor_kl": 0.0024
-            }
+            "over_deletion_rate": 0.246154
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -2308,17 +1641,7 @@
             "unaffected_tvd": 0.17747,
             "over_retention_rate": 0.16667,
             "over_deletion_rate": 0.21538,
-            "tvd_cr": 0.16923,
-            "compute": {
-              "estimated_tflops": 21271.8873,
-              "wall_clock_sec": 243.97,
-              "flops_ratio_vs_std_retrain": 0.4458
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.16923
           }
         },
         "seed_202": {
@@ -2340,12 +1663,7 @@
             "affected_tvd": 0.151439,
             "unaffected_tvd": 0.052441,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.169231,
-            "compute": {
-              "estimated_tflops": 47721.16,
-              "wall_clock_sec": 259.59,
-              "flops_ratio_vs_std_retrain": 1.0
-            }
+            "over_deletion_rate": 0.169231
           },
           "contracted_gold_retrain": {
             "method": "Contracted Gold Retrain",
@@ -2354,12 +1672,7 @@
             "overall_tvd": 0.214298,
             "affected_tvd": 0.289733,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.246154,
-            "compute": {
-              "estimated_tflops": 52757.7793,
-              "wall_clock_sec": 1029.58,
-              "flops_ratio_vs_std_retrain": 1.1055
-            }
+            "over_deletion_rate": 0.246154
           },
           "csd_coarse": {
             "method": "CSD (Coarse)",
@@ -2369,12 +1682,7 @@
             "affected_tvd": 0.51688,
             "unaffected_tvd": 0.186586,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.369231,
-            "compute": {
-              "estimated_tflops": 16188.4531,
-              "wall_clock_sec": 107.99,
-              "flops_ratio_vs_std_retrain": 0.3392
-            }
+            "over_deletion_rate": 0.369231
           },
           "cf_filtered_csd": {
             "method": "CF-Filtered CSD",
@@ -2384,12 +1692,7 @@
             "affected_tvd": 0.254119,
             "unaffected_tvd": 0.125824,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.138462,
-            "compute": {
-              "estimated_tflops": 17376.9131,
-              "wall_clock_sec": 125.13,
-              "flops_ratio_vs_std_retrain": 0.3641
-            }
+            "over_deletion_rate": 0.138462
           },
           "cf_relabeled_csd": {
             "method": "CF-Relabeled CSD",
@@ -2399,12 +1702,7 @@
             "affected_tvd": 0.28807,
             "unaffected_tvd": 0.17905,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.184615,
-            "compute": {
-              "estimated_tflops": 17376.9131,
-              "wall_clock_sec": 89.35,
-              "flops_ratio_vs_std_retrain": 0.3641
-            }
+            "over_deletion_rate": 0.184615
           },
           "cf_paired_kl_gated": {
             "method": "CF + Paired KL (gated, 2/9)",
@@ -2414,21 +1712,7 @@
             "affected_tvd": 0.352433,
             "unaffected_tvd": 0.156835,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.107692,
-            "compute": {
-              "estimated_tflops": 20444.6034,
-              "wall_clock_sec": 127.03,
-              "flops_ratio_vs_std_retrain": 0.4284
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.7857,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00245
-            }
+            "over_deletion_rate": 0.107692
           },
           "cf_paired_kl_fixed": {
             "method": "CF + Paired KL (fixed-budget)",
@@ -2438,21 +1722,7 @@
             "affected_tvd": 0.352433,
             "unaffected_tvd": 0.156835,
             "over_retention_rate": 0.166667,
-            "over_deletion_rate": 0.107692,
-            "compute": {
-              "estimated_tflops": 20444.6034,
-              "wall_clock_sec": 127.03,
-              "flops_ratio_vs_std_retrain": 0.4284
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": false,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 0.7857,
-              "val_pos_acc": 1.0,
-              "val_anchor_kl": 0.00245
-            }
+            "over_deletion_rate": 0.107692
           },
           "mn_pgbn_default_gated": {
             "method": "MN-PGBN (default, gated 1/9)",
@@ -2462,21 +1732,7 @@
             "affected_tvd": 0.290912,
             "unaffected_tvd": 0.187616,
             "over_retention_rate": 0.0,
-            "over_deletion_rate": 0.184615,
-            "compute": {
-              "estimated_tflops": 20436.2685,
-              "wall_clock_sec": 149.0,
-              "flops_ratio_vs_std_retrain": 0.4282
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true,
-              "retried_conservatively": false,
-              "val_narrow_acc": 1.0,
-              "val_pos_acc": 0.9286,
-              "val_anchor_kl": 0.01174
-            }
+            "over_deletion_rate": 0.184615
           },
           "mn_pgbn_fixed_budget": {
             "method": "MN-PGBN (fixed-budget)",
@@ -2486,17 +1742,7 @@
             "unaffected_tvd": 0.17187,
             "over_retention_rate": 0.16667,
             "over_deletion_rate": 0.13846,
-            "tvd_cr": 0.1772,
-            "compute": {
-              "estimated_tflops": 20711.5448,
-              "wall_clock_sec": 241.78,
-              "flops_ratio_vs_std_retrain": 0.434
-            },
-            "optimization_diagnostics": {
-              "steps_run": 28,
-              "early_stopped": true,
-              "validation_gate_passed": true
-            }
+            "tvd_cr": 0.1772
           }
         }
       }
