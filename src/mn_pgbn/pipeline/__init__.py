@@ -2,6 +2,7 @@
 
 from .phase0_consolidate import (
     Phase0Config,
+    filter_records_by_active_sources,
     rebuild_clean_records_from_store,
     run_phase0_consolidation,
 )
@@ -25,6 +26,7 @@ __all__ = [
     "Phase4Result",
     "Phase5Config",
     "WithdrawalOutcome",
+    "filter_records_by_active_sources",
     "rebuild_clean_records_from_store",
     "run_phase0_consolidation",
     "run_phase1_governance",

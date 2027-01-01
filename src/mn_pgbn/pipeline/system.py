@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import Sequence
+from typing import Callable, Sequence
 
 from mn_pgbn.models.base_engine import BaseLoRAEngine
 from mn_pgbn.pipeline.phase0_consolidate import (
@@ -57,6 +57,9 @@ class MNPGBNSystem:
         self.config = config or MNPGBNConfig()
         self.cold_store: ColdProvenanceStore | None = None
         self.ledger = CumulativeDriftLedger(self.config.phase5)
+        self._initial_adapter_state: dict | None = None
+        self._initial_anchor_dists: dict[str, dict[str, float]] = {}
+        self._reverted_record_ids: set[str] = set()
 
     def consolidate(
         self,
@@ -68,15 +71,21 @@ class MNPGBNSystem:
             self.engine, records, raw_experiences, self.config.phase0
         )
         self.ledger.initialize(len(records))
+        self._initial_adapter_state = self.engine.clone_adapter_state()
+        self._initial_anchor_dists.clear()
+        self._reverted_record_ids.clear()
         return acc
 
     def attach_state(self, cold_store: ColdProvenanceStore) -> None:
         """Attach an already-consolidated adapter and cold provenance store."""
         self.cold_store = deepcopy(cold_store)
         self.ledger.initialize(len(cold_store.records))
+        self._initial_adapter_state = self.engine.clone_adapter_state()
+        self._initial_anchor_dists.clear()
+        self._reverted_record_ids.clear()
 
     def online_infer(self, prompt: str, action_space: list[str]) -> dict[str, float]:
-        """Online Serving Plane: ZERO retrieval, ZERO external context, direct shared LoRA inference."""
+        """Online Inference Plane: ZERO retrieval, ZERO external context, direct shared LoRA scoring."""
         return self.engine.predict_action_dist(
             prompt, action_space, context_evidence=None, use_adapter=True
         )
@@ -85,10 +94,12 @@ class MNPGBNSystem:
         self,
         request: WithdrawalRequest,
         *,
+        oracle_resolver: Callable[[dict[str, str], str, set[str], bool], str] | None = None,
         commit_store: bool = True,
+        cached_phase2: Phase2Output | None = None,
         auto_reconsolidate_if_triggered: bool = False,
     ) -> WithdrawalOutcome:
-        """Offline Cold-Audit Plane: Execute Phases 1 -> 5 for a source withdrawal request."""
+        """Offline Withdrawal Plane: Execute Phases 1 -> 5 for a source withdrawal request."""
         if self.cold_store is None:
             raise RuntimeError("MNPGBNSystem has no consolidated state. Call consolidate() or attach_state() first.")
 
@@ -98,8 +109,14 @@ class MNPGBNSystem:
         # Phase 1: Governance routing & candidate slicing
         p1 = run_phase1_governance(self.cold_store, request)
 
-        # Phase 2: Recall-first S_-A retrieval + 3-rep consensus counterfactual attribution
-        p2 = run_phase2_counterfactual(self.engine, p1, self.config.phase2)
+        # Phase 2: Recall-first S_-A retrieval + equivalence-class counterfactual attribution
+        p2 = (
+            cached_phase2
+            if cached_phase2 is not None
+            else run_phase2_counterfactual(
+                self.engine, p1, self.config.phase2, oracle_resolver=oracle_resolver
+            )
+        )
         p2_acc = self.engine.snapshot_accounting()
 
         # Redundancy short-circuit: zero gradient steps when all branches remain independently supported
@@ -132,19 +149,27 @@ class MNPGBNSystem:
                 phase2_compute=p2_acc,
             )
 
+        seq_step = len(self.ledger.entries) + 1
+        if self._initial_adapter_state is None:
+            self._initial_adapter_state = deepcopy(pre_adapter_snapshot)
+
         # Phase 3: Three-tier minimal-contrast sibling pairing with bilateral surface de-correlation
         pairs = run_phase3_pairing(self.engine, p1, p2, self.config.phase3)
 
-        # Phase 4: Logit-Margin Nullspace Projected Narrowing (MN-PGBN)
+        # Phase 4: Dual Logit-Margin Nullspace Projected Narrowing with persistent initial-state anchors
         p4 = run_phase4_distillation(
             self.engine,
             pairs,
             p1.unaffected_pool,
             self.config.phase4,
             keep_resolutions=p2.keep_resolutions,
+            reference_anchor_dists=self._initial_anchor_dists,
+            initial_adapter_state=self._initial_adapter_state,
+            reverted_record_ids=self._reverted_record_ids,
+            sequential_step=seq_step,
         )
 
-        # Phase 5: Pre-deployment smoke gate + conservative diagnostic retry + Drift Ledger
+        # Phase 5: Held-out validation gate + conservative re-optimization + Cumulative Drift Ledger
         passed = self.ledger.check_smoke_gate(p4.val_narrow_acc, p4.val_pos_acc, p4.val_anchor_kl)
         retried = False
         if not passed and self.config.phase5.allow_conservative_retry:
@@ -173,6 +198,10 @@ class MNPGBNSystem:
                 p1.unaffected_pool,
                 retry_cfg,
                 keep_resolutions=p2.keep_resolutions,
+                reference_anchor_dists=self._initial_anchor_dists,
+                initial_adapter_state=self._initial_adapter_state,
+                reverted_record_ids=self._reverted_record_ids,
+                sequential_step=seq_step,
             )
             passed_retry = self.ledger.check_smoke_gate(
                 p4_retry.val_narrow_acc, p4_retry.val_pos_acc, p4_retry.val_anchor_kl
@@ -204,7 +233,13 @@ class MNPGBNSystem:
         )
 
         if commit_store:
-            self.cold_store.commit_withdrawal(request.withdrawn_source_id)
+            rev_map = {r.record.record_id: r.target_action for r in p2.revert_resolutions}
+            self._reverted_record_ids.update(rev_map.keys())
+            self.cold_store.commit_withdrawal(
+                request.withdrawn_source_id,
+                narrowed_record_ids={r.record.record_id for r in p2.narrow_resolutions},
+                reverted_actions=rev_map,
+            )
             if auto_reconsolidate_if_triggered and entry.trigger_reconsolidation:
                 self.reconsolidate_clean()
 

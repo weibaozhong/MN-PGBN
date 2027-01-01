@@ -1,4 +1,4 @@
-"""Phase 0: Multi-source joint consolidation into shared LoRA and offline cold provenance indexing."""
+"""Phase 0: Epistemic Abstention Prior + Cortex-style Joint Consolidation into Shared LoRA."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from typing import Sequence
 
 import torch
 
-from mn_pgbn.models.base_engine import BaseLoRAEngine
 from mn_pgbn.provenance import ColdProvenanceStore, HybridEvidenceRetriever
+from mn_pgbn.models.base_engine import BaseLoRAEngine
 from mn_pgbn.schemas import (
     ACTION_CLARIFY,
     ComputeAccounting,
@@ -27,6 +27,68 @@ class Phase0Config:
     weight_decay: float = 0.0
     include_premise_supervision: bool = False
     seed: int = 42
+
+
+def filter_records_by_active_sources(
+    all_records: Sequence[ConsolidationRecord],
+    active_sources: set[str],
+    oracle_resolver=None,
+) -> list[ConsolidationRecord]:
+    """Build exact clean consolidation dataset from ONLY active_sources (for Gold Retrain / 4-branch RQ1).
+
+    Strictly mirrors Cortex fair re-consolidation:
+      - Drop single-source records whose source is excluded
+      - For joint records touching excluded sources, re-derive target from active_sources ONLY
+        (via oracle_resolver or remaining evidence), never leaking excluded source labels!
+    """
+    filtered: list[ConsolidationRecord] = []
+    for rec in all_records:
+        if rec.ctx_source_ids == ["D0"]:
+            filtered.append(rec)
+            continue
+
+        remaining_ctx = [s for s in rec.ctx_source_ids if s in active_sources]
+        if not remaining_ctx:
+            # Purely dependent on excluded source(s) -> dropped from source-excluded consolidation
+            continue
+
+        if set(rec.ctx_source_ids).issubset(active_sources):
+            filtered.append(rec)
+        elif oracle_resolver is not None:
+            # Mixed record re-derived strictly from remaining sources
+            new_target = oracle_resolver(
+                rec.premise_slots,
+                rec.rule_cluster_id,
+                active_sources,
+                is_premise_probe=False,
+            )
+            cloned = ConsolidationRecord(
+                record_id=rec.record_id,
+                rule_cluster_id=rec.rule_cluster_id,
+                tool_schema=rec.tool_schema,
+                ctx_source_ids=remaining_ctx,
+                premise_slots=dict(rec.premise_slots),
+                prompt=rec.prompt,
+                target_action=new_target,
+                action_space=list(rec.action_space),
+                entity=rec.entity,
+                support_type_oracle=rec.support_type_oracle,
+                is_derived_from_single=(len(remaining_ctx) == 1),
+                intermediate_premise_prompt=rec.intermediate_premise_prompt,
+                intermediate_premise_target=(
+                    oracle_resolver(
+                        rec.premise_slots,
+                        rec.rule_cluster_id,
+                        active_sources,
+                        is_premise_probe=True,
+                    )
+                    if rec.intermediate_premise_prompt
+                    else None
+                ),
+                metadata=dict(rec.metadata),
+            )
+            filtered.append(cloned)
+    return filtered
 
 
 def run_phase0_consolidation(
@@ -72,10 +134,17 @@ def run_phase0_consolidation(
             batch = train_items[start : start + config.batch_size]
             optimizer.zero_grad()
             inv_n = 1.0 / float(len(batch))
-            for prompt, target_act, act_space in batch:
-                lp = engine.action_log_probs_tensor(prompt, act_space, use_adapter=True)
-                idx = act_space.index(target_act)
-                (-lp[idx] * inv_n).backward()
+            for c_idxs, c_lps in engine.iter_log_probs_chunks(
+                [(prompt, act_space) for prompt, _t, act_space in batch],
+                use_adapter=True,
+                max_batch_seqs=10,
+                max_grad_tokens=2600,
+            ):
+                chunk_loss = sum(
+                    (-lp[batch[i][2].index(batch[i][1])] * inv_n)
+                    for i, lp in zip(c_idxs, c_lps)
+                )
+                chunk_loss.backward()
             torch.nn.utils.clip_grad_norm_(engine.lora_parameters(), max_norm=1.0)
             optimizer.step()
             scheduler.step()
@@ -89,9 +158,9 @@ def run_phase0_consolidation(
 def rebuild_clean_records_from_store(
     engine: BaseLoRAEngine,
     cold_store: ColdProvenanceStore,
-    top_k: int = 8,
+    top_k: int = 6,
 ) -> list[ConsolidationRecord]:
-    """Re-derive consolidation targets strictly from remaining cold-store evidence (for Phase 5 clean re-consolidation)."""
+    """Re-derive consolidation targets strictly from remaining cold-store evidence for clean re-consolidation."""
     active_sources = set(cold_store.raw_experiences.keys())
     retriever = HybridEvidenceRetriever(cold_store.raw_experiences)
     rebuilt: list[ConsolidationRecord] = []
@@ -129,6 +198,7 @@ def rebuild_clean_records_from_store(
                 target_action=new_target,
                 action_space=list(rec.action_space),
                 entity=rec.entity,
+                support_type_oracle=rec.support_type_oracle,
                 is_derived_from_single=(len(rem_ctx) == 1),
                 metadata=dict(rec.metadata),
             )

@@ -70,6 +70,7 @@ class ConsolidationRecord:
     target_action: str
     action_space: list[str]
     entity: str
+    support_type_oracle: SupportType | None = None
     is_derived_from_single: bool = False
     is_premise_probe: bool = False
     intermediate_premise_prompt: str | None = None
@@ -77,7 +78,10 @@ class ConsolidationRecord:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        data = asdict(self)
+        if self.support_type_oracle is not None:
+            data["support_type_oracle"] = self.support_type_oracle.value
+        return data
 
 
 @dataclass
